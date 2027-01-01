@@ -12,6 +12,13 @@ using System.Net;
 using System.Reflection;
 using System.Diagnostics;
 
+[assembly: AssemblyTitle("PlayBridge")]
+[assembly: AssemblyProduct("PlayBridge")]
+[assembly: AssemblyDescription("Wi-Fi audio and playback control for Sonos")]
+[assembly: AssemblyVersion("1.1.0.0")]
+[assembly: AssemblyFileVersion("1.1.0.0")]
+[assembly: AssemblyInformationalVersion("1.1.0")]
+
 namespace PlayBridge {
 sealed partial class Program {
     static Program active;

@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:">
+<title>PlayBridge</title>
+<link href="style.css" rel="stylesheet">
+<header>
+ <div class="bar"><strong><svg width="30" height="30" viewBox="0 0 32 32"><path d="M3 13v6m5-11v16M14 3v26m6-18v10m5-15v20m5-13v6" stroke="#90f7cd" stroke-linecap="round" stroke-width="3"/></svg>PlayBridge</strong><span id="state" role="status">正在搜索</span><button id="stop" hidden>停止投送</button></div>
+ <div class="panel">
+  <div class="row"><select id="room" aria-label="播放房间"><option>选择音箱</option></select><button id="scan">搜索</button><button id="add">输入 IP</button><button id="group">分组</button></div>
+  <div class="row"><label for="volume">Sonos <b id="level">–</b></label><input type="range" min="0" max="100" id="volume" disabled><button id="mute" disabled>静音</button></div>
+ </div>
+</header>
+<main>
+ <div id="message" role="status" hidden></div>
+ <section id="home">
+  <h1>选择播放方式</h1>
+  <div id="cards">
+   <button data-mode="cast"><img src="cast.svg" alt=""><strong id="castName">本机投送</strong><small>用 Wi-Fi 播放本机声音</small></button>
+   <button data-mode="sonos"><img src="sonos.svg" alt=""><strong>Sonos 播放</strong><small>队列、歌单与收藏</small></button>
+   <button data-mode="cloud"><img src="cloud.svg" alt=""><strong>网易云音乐</strong><small>音箱中的网易云收藏</small></button>
+   <button data-mode="line"><img src="line.svg" alt=""><strong>线路输入</strong><small>接入音箱的设备</small></button>
+  </div>
+ </section>
+ <nav id="nav" hidden><button data-mode="home">‹ 全部方式</button><h2 id="title"></h2></nav>
+ <section id="cast" hidden>
+  <img src="cast.svg" alt="">
+  <div class="box">
+   <h2 id="target">请先选择音箱</h2>
+   <p id="hint"></p>
+   <label>传输格式<select id="format"><option value="flac">FLAC · 24 bit</option><option value="wav">WAV · 16 bit</option></select></label>
+   <label><input type="checkbox" id="resume" checked> 停止后继续原来的播放</label>
+   <button id="start" class="primary">开始投送</button>
+   <p id="detail"></p>
+  </div>
+ </section>
+ <section id="music" hidden>
+  <div id="player" class="box">
+   <div id="vinyl"></div>
+   <h2 id="song">等待音箱</h2><small id="artist"></small>
+   <div class="row" id="progress"><span id="elapsed"></span><input id="seek" type="range" aria-label="进度"><span id="length"></span></div>
+   <div class="row"><button data-action="Previous">上一首</button><button data-action="Play" id="play" class="primary">播放</button><button data-action="Next">下一首</button><button data-action="Stop">停止</button></div>
+   <div class="row"><button id="shuffle">随机</button><button id="repeat">顺序</button><button id="fade">淡入淡出</button><button id="sleep">定时</button></div>
+  </div>
+  <div class="box" id="browser">
+   <div id="tabs"><button data-id="Q:0">队列</button><button data-id="SQ:">歌单</button><button data-id="FV:2">收藏</button><button data-id="sources">音源</button><button data-id="recent">最近</button></div>
+   <div class="row"><button id="back">‹ 返回</button><input type="search" id="filter" placeholder="筛选当前列表"><button id="refresh">刷新</button></div>
+   <div class="row"><b id="heading"></b><button id="save">保存队列</button><button id="clear">清空</button></div>
+   <div id="rows"></div>
+  </div>
+ </section>
+</main>
+<div id="mask" hidden><section role="dialog" aria-modal="true" aria-labelledby="question" class="box"><h2 id="question"></h2><input id="answer" hidden maxlength="100"><div id="options"></div><button id="cancel">取消</button></section></div>
+<script src="sonos.js"></script><script src="ui.js"></script>
+</html>

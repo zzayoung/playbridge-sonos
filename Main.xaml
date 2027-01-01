@@ -1,0 +1,272 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="PlayBridge  ·  Sonos" Width="1120" Height="798" MinWidth="936" MinHeight="540"
+        Background="#F6F7F5" Foreground="#152C2B" FontSize="14" FontFamily="Microsoft YaHei UI"
+        WindowStartupLocation="CenterScreen" TextOptions.TextFormattingMode="Display" UseLayoutRounding="True">
+ <Window.Resources>
+  <Style TargetType="Button">
+   <Setter Property="Cursor" Value="Hand"/><Setter Property="Foreground" Value="#117363"/>
+   <Setter Property="Padding" Value="10,6"/><Setter Property="Background" Value="Transparent"/>
+   <Setter Property="Template">
+    <Setter.Value><ControlTemplate TargetType="Button">
+     <Border CornerRadius="8" Background="{TemplateBinding Background}" Padding="{TemplateBinding Padding}">
+      <ContentPresenter VerticalAlignment="Center" HorizontalAlignment="Center"/>
+     </Border>
+     <ControlTemplate.Triggers>
+      <Trigger Property="IsMouseOver" Value="True"><Setter Property="Opacity" Value="0.80"/></Trigger>
+      <Trigger Property="IsPressed" Value="True"><Setter Property="Opacity" Value="0.60"/></Trigger>
+      <Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value="0.46"/></Trigger>
+     </ControlTemplate.Triggers>
+    </ControlTemplate></Setter.Value>
+   </Setter>
+  </Style>
+  <Style TargetType="ComboBox">
+   <Setter Property="Padding" Value="10,5"/><Setter Property="MinHeight" Value="34"/>
+   <Setter Property="FontSize" Value="14"/><Setter Property="Foreground" Value="#162F2B"/>
+   <Setter Property="HorizontalContentAlignment" Value="Left"/>
+   <Setter Property="VerticalContentAlignment" Value="Center"/>
+  </Style>
+  <Style TargetType="RadioButton">
+   <Setter Property="Cursor" Value="Hand"/>
+   <Setter Property="Template">
+    <Setter.Value>
+     <ControlTemplate TargetType="RadioButton">
+      <Border Name="surface" CornerRadius="8" Padding="8,11" Background="#FFFFFF" BorderBrush="#D9E1DE" BorderThickness="1">
+       <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+      </Border>
+      <ControlTemplate.Triggers>
+       <Trigger Property="IsChecked" Value="True">
+        <Setter TargetName="surface" Property="Background" Value="#DDF6EC"/>
+        <Setter TargetName="surface" Property="BorderBrush" Value="#10846D"/>
+        <Setter Property="Foreground" Value="#005A4B"/>
+       </Trigger>
+       <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="surface" Property="BorderBrush" Value="#10846D"/></Trigger>
+       <Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value=".68"/></Trigger>
+      </ControlTemplate.Triggers>
+     </ControlTemplate>
+    </Setter.Value>
+   </Setter>
+  </Style>
+
+  <Style TargetType="ListBoxItem">
+    <Setter Property="Padding" Value="0"/><Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+    <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="ListBoxItem">
+     <Border CornerRadius="7" Name="Item" Background="Transparent" Margin="0,1" Padding="8,7">
+      <ContentPresenter/>
+     </Border>
+     <ControlTemplate.Triggers>
+      <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Item" Property="Background" Value="#F2F7F5"/></Trigger>
+      <Trigger Property="IsSelected" Value="True"><Setter TargetName="Item" Property="Background" Value="#DDF4EB"/></Trigger>
+     </ControlTemplate.Triggers>
+    </ControlTemplate></Setter.Value></Setter>
+  </Style>
+  <Style x:Key="Nav" TargetType="RadioButton">
+   <Setter Property="Cursor" Value="Hand"/><Setter Property="FontWeight" Value="DemiBold"/>
+   <Setter Property="Foreground" Value="#697E7B"/>
+   <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="RadioButton">
+    <Border Name="Tab" Padding="0,13,0,12" Margin="0,0,22,0" BorderThickness="0,0,0,3" BorderBrush="Transparent" Background="Transparent">
+     <ContentPresenter/>
+    </Border>
+    <ControlTemplate.Triggers>
+     <Trigger Property="IsMouseOver" Value="True"><Setter Property="Foreground" Value="#11735D"/></Trigger>
+     <Trigger Property="IsChecked" Value="True"><Setter Property="Foreground" Value="#086951"/><Setter TargetName="Tab" Property="BorderBrush" Value="#0C856A"/></Trigger>
+    </ControlTemplate.Triggers>
+   </ControlTemplate></Setter.Value></Setter>
+  </Style>
+ </Window.Resources>
+ <DockPanel Background="#F6F7F5">
+  <Border DockPanel.Dock="Top" Background="#102D2D" Padding="22,12">
+   <DockPanel LastChildFill="True">
+     <StackPanel Orientation="Horizontal" DockPanel.Dock="Left">
+      <Path Data="M 0,12 L 0,19 M 6,6 L 6,25 M 12,0 L 12,31 M 18,9 L 18,22 M 24,4 L 24,27 M 30,12 L 30,19"
+       Stroke="#90F7CD" StrokeThickness="3.5" StrokeStartLineCap="Round" StrokeEndLineCap="Round" VerticalAlignment="Center" Margin="2,0,14,0"/>
+      <TextBlock Text="PlayBridge" FontFamily="Segoe UI" FontSize="24" Foreground="White" FontWeight="SemiBold" VerticalAlignment="Center"/>
+     </StackPanel>
+
+    <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+     <TextBlock Name="State" Foreground="#A5F0D3" VerticalAlignment="Center" Text="正在查找音箱" Margin="20,0"/>
+     <Button Name="Tray" Content="收至托盘" Foreground="#EBFFFA" Background="#294844" FontSize="12"/>
+     <Button Name="Quit" Content="退出" Foreground="#BAD7D0" FontSize="12" Margin="5,0,0,0"/>
+    </StackPanel>
+    <StackPanel MaxWidth="340" Margin="26,0,0,0" VerticalAlignment="Center" HorizontalAlignment="Left">
+    <Border Background="#42635F" Margin="0,0,0,5" CornerRadius="3" Height="6" Name="Bar">
+     <Border Background="#80EEC1" CornerRadius="3" HorizontalAlignment="Left" Name="Level" Width="0"/>
+    </Border>
+    <TextBlock Name="Stats" Text="WASAPI  ·  立体声" Foreground="#BED1CD" FontSize="12.5"/>
+
+    </StackPanel>
+   </DockPanel>
+  </Border>
+  <Grid>
+   <Grid.ColumnDefinitions><ColumnDefinition Width="43*" MinWidth="426" MaxWidth="520"/><ColumnDefinition Width="57*"/></Grid.ColumnDefinitions>
+   <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+    <StackPanel Margin="20,10,20,14">
+   <DockPanel LastChildFill="False">
+    <TextBlock Text="播放房间" FontWeight="DemiBold" VerticalAlignment="Center"/>
+    <Button Name="Groups" Content="分组" DockPanel.Dock="Right" Padding="0,5" Margin="18,0,0,0" FontSize="12.5"/>
+    <Button Name="Refresh" Content="重新搜索" DockPanel.Dock="Right" Padding="0,5" FontSize="12.5"/>
+    <Button Name="Firewall" Content="连接授权" DockPanel.Dock="Right" Padding="0,5" Margin="0,0,18,0" FontSize="12.5"/>
+   </DockPanel>
+   <ComboBox Name="Rooms" Margin="0,5,0,0"/>
+   <DockPanel Name="Manual" Margin="0,7,0,0" Visibility="Collapsed">
+    <Button Name="Add" DockPanel.Dock="Right" Content="按 IP 添加" Margin="8,0,0,0"/>
+    <TextBox Name="Address" Padding="8,5" ToolTip="Sonos 的局域网 IPv4 地址"/>
+   </DockPanel>
+   <Grid Name="VolumeRow" Margin="0,8,0,0" IsEnabled="False">
+    <Grid.ColumnDefinitions>
+     <ColumnDefinition Width="94"/><ColumnDefinition Width="38"/><ColumnDefinition Width="32"/>
+     <ColumnDefinition Width="*"/><ColumnDefinition Width="32"/><ColumnDefinition Width="84"/>
+    </Grid.ColumnDefinitions>
+    <TextBlock Text="Sonos 音量" FontWeight="DemiBold" VerticalAlignment="Center"/>
+    <TextBlock Grid.Column="1" Name="VolumeText" Text="—" FontFamily="Segoe UI" FontSize="17" FontWeight="SemiBold" Foreground="#087761" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+    <Button Grid.Column="2" Name="Quieter" Content="−" FontFamily="Segoe UI" FontSize="20" Height="32" Padding="0" Background="#E2EAE6" ToolTip="音箱音量减一"/>
+    <Slider Grid.Column="3" Name="Volume" Minimum="0" Maximum="100" IsSnapToTickEnabled="True" TickFrequency="1"
+            SmallChange="1" LargeChange="2" Margin="10,0" VerticalAlignment="Center" ToolTip="调节所选 播放房间的音量" AutomationProperties.Name="Sonos 音量"/>
+    <Button Grid.Column="4" Name="Louder" Content="+" FontFamily="Segoe UI" FontSize="19" Height="32" Padding="0" Background="#E2EAE6" ToolTip="音箱音量加一"/>
+    <Button Grid.Column="5" Name="Mute" Content="静音" Height="32" Margin="10,0,0,0" Padding="0" Background="#E2EAE6" FontSize="13"/>
+   </Grid>
+
+   <Border Name="Player" Background="#E5EFEB" CornerRadius="12" Padding="14,13" Margin="0,12,0,12">
+    <StackPanel>
+     <DockPanel>
+      <Grid DockPanel.Dock="Left" Width="68" Height="68" Margin="0,0,14,0">
+       <Border Background="#143936" CornerRadius="7"/>
+       <Ellipse Width="52" Height="52" Stroke="#488577" StrokeThickness="1.5"/>
+       <Ellipse Width="40" Height="40" Stroke="#35665D" StrokeThickness="1.5"/>
+       <Ellipse Width="23" Height="23" Fill="#77DEB9"/><Ellipse Width="6" Height="6" Fill="#123633"/>
+       <Image Name="Cover" Stretch="UniformToFill"/>
+      </Grid>
+      <StackPanel VerticalAlignment="Center">
+       <TextBlock Name="SongState" Foreground="#0B7160" FontSize="12"/>
+       <TextBlock Name="Song" Text="Sonos 原音源" FontSize="17" FontWeight="DemiBold" TextTrimming="CharacterEllipsis" Margin="0,2,0,2"/>
+       <TextBlock Name="Artist" Foreground="#516863" FontSize="12.5" TextTrimming="CharacterEllipsis"/>
+      </StackPanel>
+     </DockPanel>
+     <Grid Name="SeekRow" Margin="0,7,0,0">
+      <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+      <TextBlock Name="Elapsed" FontFamily="Segoe UI" Foreground="#50655F" FontSize="12" VerticalAlignment="Center"/>
+      <Slider Name="Seek" Grid.Column="1" VerticalAlignment="Center" Margin="8,0" Minimum="0" Maximum="1" SmallChange="5" LargeChange="10"
+       IsSnapToTickEnabled="True" TickFrequency="1" IsMoveToPointEnabled="True" AutomationProperties.Name="Sonos 原音源进度"/>
+      <TextBlock Name="Duration" Grid.Column="2" FontFamily="Segoe UI" Foreground="#50655F" FontSize="12" VerticalAlignment="Center"/>
+     </Grid>
+     <UniformGrid Name="SongButtons" Rows="1" Columns="4" Margin="0,8,0,0" IsEnabled="False">
+      <Button Name="Prev" Content="上一首" ToolTip="上一首"/>
+      <Button Name="Toggle" Content="播放" FontWeight="DemiBold" Background="#117562" Foreground="White"/>
+      <Button Name="Next" Content="下一首" ToolTip="下一首"/>
+      <Button Name="Halt" Content="停止" ToolTip="停止 Sonos 原音源"/>
+     </UniformGrid>
+
+     <UniformGrid Name="Modes" Rows="1" Columns="4" Margin="0,6,0,-3" IsEnabled="False">
+      <Button Name="Shuffle" Content="随机" FontSize="12" Padding="2,6"/>
+      <Button Name="Repeat" Content="顺序播放" FontSize="12" Padding="2,6"/>
+      <Button Name="Fade" Content="淡入淡出" FontSize="12" Padding="2,6"/>
+      <Button Name="Sleep" Content="定时关闭" FontSize="12" Padding="2,6"/>
+     </UniformGrid>
+    </StackPanel>
+   </Border>
+   <DockPanel Name="SourceLine" LastChildFill="False">
+    <TextBlock Text="Windows 输出" FontWeight="DemiBold" VerticalAlignment="Center"/>
+    <Button Name="Settings" Content="声音设置 ↗" DockPanel.Dock="Right" Padding="0,5" FontSize="12.5"/>
+   </DockPanel>
+   <ComboBox Name="Sources" Margin="0,5,0,0"/>
+    <TextBlock Name="Hint" Foreground="#526865" TextWrapping="Wrap" FontSize="12.5" Margin="0,3,0,0"/>
+   <Grid Name="PCVolumeRow" Margin="0,8,0,0" IsEnabled="False">
+    <Grid.ColumnDefinitions>
+     <ColumnDefinition Width="94"/><ColumnDefinition Width="38"/><ColumnDefinition Width="32"/>
+     <ColumnDefinition Width="*"/><ColumnDefinition Width="32"/><ColumnDefinition Width="84"/>
+    </Grid.ColumnDefinitions>
+    <TextBlock Text="Windows 音量" FontWeight="DemiBold" VerticalAlignment="Center"/>
+    <TextBlock Grid.Column="1" Name="PCVolumeText" Text="—" FontFamily="Segoe UI" FontSize="17" FontWeight="SemiBold" Foreground="#087761" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+    <Button Grid.Column="2" Name="PCQuieter" Content="−" FontFamily="Segoe UI" FontSize="20" Height="32" Padding="0" Background="#E2EAE6" ToolTip="电脑音量减一"/>
+    <Slider Grid.Column="3" Name="PCVolume" Minimum="0" Maximum="100" IsSnapToTickEnabled="True" TickFrequency="1"
+            SmallChange="1" LargeChange="2" Margin="10,0" VerticalAlignment="Center" ToolTip="调节上方 Windows 输出设备的主音量" AutomationProperties.Name="Windows 音量"/>
+    <Button Grid.Column="4" Name="PCLouder" Content="+" FontFamily="Segoe UI" FontSize="19" Height="32" Padding="0" Background="#E2EAE6" ToolTip="电脑音量加一"/>
+    <Button Grid.Column="5" Name="PCMute" Content="静音" Height="32" Margin="10,0,0,0" Padding="0" Background="#E2EAE6" FontSize="13"/>
+   </Grid>
+   <DockPanel Name="FormatLine" LastChildFill="False" Margin="0,12,0,7">
+    <TextBlock Text="传输格式" FontWeight="DemiBold" VerticalAlignment="Center"/>
+    <CheckBox Name="Fast" IsChecked="False" Content="低延迟" DockPanel.Dock="Right" VerticalContentAlignment="Center"
+      FontSize="13" Foreground="#12634E" ToolTip="减少缓冲。听音乐时建议关闭，尤其是 WAV 模式。"/>
+   </DockPanel>
+   <Grid Name="FormatChoices">
+    <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="12"/><ColumnDefinition/></Grid.ColumnDefinitions>
+    <RadioButton Name="Wav" Content="WAV   ·   16 位 PCM"/>
+    <RadioButton Name="Flac" IsChecked="True" Grid.Column="2" Content="FLAC   ·   24 位"/>
+   </Grid>
+   <CheckBox Name="Resume" Content="结束投送后，续播接管前正在播放的内容" IsChecked="True" Foreground="#245C50" FontSize="13" VerticalContentAlignment="Center" Margin="0,12,0,0"/>
+   <TextBlock Name="Info" TextWrapping="Wrap" MinHeight="23" FontSize="13" LineHeight="19" Foreground="#50635D" Margin="0,9,0,5"/>
+   <DockPanel Name="TransportLine" LastChildFill="True">
+    <Button Name="Test" Content="试听短音" Background="#E2EAE6" Padding="20,0" Height="41" Margin="0,0,12,0" DockPanel.Dock="Left"/>
+    <Button Name="Start" Content="开始投送" Background="#087761" Foreground="White" FontWeight="DemiBold" FontSize="16" Height="41"/>
+   </DockPanel>
+
+    </StackPanel>
+   </ScrollViewer>
+   <Border Grid.Column="1" Background="#FFFFFF" BorderBrush="#DFE7E4" BorderThickness="1,0,0,0" Padding="20,7,20,14">
+    <DockPanel Name="Browser">
+     <Border DockPanel.Dock="Top" BorderThickness="0,0,0,1" BorderBrush="#E2EAE6">
+      <StackPanel Orientation="Horizontal" Name="Sections" TextElement.FontSize="15">
+       <RadioButton Content="播放队列" Tag="Q:0" Name="TabQueue" Style="{StaticResource Nav}" IsChecked="True"/>
+       <RadioButton Content="播放列表" Tag="SQ:" Name="TabLists" Style="{StaticResource Nav}"/>
+       <RadioButton Content="收藏夹" Tag="FV:2" Name="TabFav" Style="{StaticResource Nav}"/>
+       <RadioButton Content="音乐源" Tag="sources" Name="TabSources" Style="{StaticResource Nav}"/>
+       <RadioButton Content="最近播放" Tag="history" Name="TabRecent" Style="{StaticResource Nav}"/>
+      </StackPanel>
+     </Border>
+     <DockPanel DockPanel.Dock="Top" Margin="0,14,0,12">
+      <Button Name="Back" Content="‹  返回" DockPanel.Dock="Left" Visibility="Collapsed" Padding="0,4,12,4"/>
+      <Button Name="Reload" DockPanel.Dock="Right" Content="刷新" Padding="10,5,0,5"/>
+      <Grid DockPanel.Dock="Right" Width="162">
+       <TextBox Name="Find" Padding="9,5,24,5" VerticalContentAlignment="Center" FontSize="13" BorderBrush="#B8CFC7" Background="#F8FAF9" ToolTip="在当前列表中筛选，按 Enter 搜索队列、收藏、歌单和音乐库"/>
+       <TextBlock Name="SearchHint" Text="搜索歌曲、歌单" Margin="10,0" Foreground="#68807A" VerticalAlignment="Center" FontSize="12.5" IsHitTestVisible="False"/>
+       <Button Name="SearchGo" Content="&#xE721;" FontFamily="Segoe MDL2 Assets" HorizontalAlignment="Right" Padding="6" FontSize="13" ToolTip="搜索所有本地内容"/>
+      </Grid>
+      <TextBlock Name="Heading" Text="播放队列" VerticalAlignment="Center" FontWeight="DemiBold" FontSize="18" TextTrimming="CharacterEllipsis" Margin="0,0,10,0"/>
+     </DockPanel>
+     <DockPanel DockPanel.Dock="Top" Margin="0,0,0,6">
+      <Button Name="Clear" Content="清空" DockPanel.Dock="Right" Foreground="#9B4436" FontSize="12.5"/>
+      <Button Name="Save" Content="保存队列" DockPanel.Dock="Right" Background="#E6F3EE" FontSize="12.5"/>
+      <Button Name="Locate" Content="定位当前" DockPanel.Dock="Right" FontSize="12.5"/>
+      <TextBlock Name="Count" Foreground="#4D6761" FontSize="13" VerticalAlignment="Center"/>
+     </DockPanel>
+     <StackPanel DockPanel.Dock="Bottom">
+      <Border Height="1" Background="#E0EAE6" Margin="0,4,0,10"/>
+      <WrapPanel Name="Actions">
+       <Button Name="Open" Content="播放" Padding="16,7" Background="#087761" Foreground="#FFFFFF" FontWeight="DemiBold"/>
+       <Button Name="PlayNext" Content="下一首播"/>
+       <Button Name="Enqueue" Content="加入队列"/>
+       <Button Name="Up" Content="上移"/><Button Name="Down" Content="下移"/>
+       <Button Name="Mark" Content="收藏"/>
+       <Button Name="More" Content="更多  ▾" Background="#ECF3F0"/>
+      </WrapPanel>
+      <TextBlock Name="Report" TextTrimming="CharacterEllipsis" Margin="0,8,0,0" FontSize="12" Foreground="#536963" MinHeight="18"/>
+     </StackPanel>
+     <Grid>
+      <ListBox Name="Rows" BorderThickness="0" Background="Transparent" ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+        VirtualizingPanel.VirtualizationMode="Recycling" ScrollViewer.CanContentScroll="True" Foreground="#142F2B">
+       <ListBox.ItemTemplate>
+        <DataTemplate>
+         <Grid ToolTip="{Binding Title}">
+          <Grid.ColumnDefinitions><ColumnDefinition Width="41"/><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+          <TextBlock Name="No" Text="{Binding Number}" FontFamily="Segoe UI" FontSize="13" Foreground="#708883" VerticalAlignment="Center"/>
+          <StackPanel Grid.Column="1">
+           <TextBlock Name="Track" Text="{Binding Title}" TextTrimming="CharacterEllipsis" FontWeight="DemiBold" FontSize="14"/>
+           <TextBlock Text="{Binding Subtitle}" Foreground="#617571" FontSize="12" Margin="0,2,0,0" TextTrimming="CharacterEllipsis"/>
+          </StackPanel>
+          <TextBlock Grid.Column="2" Text="{Binding Length}" FontSize="12" Foreground="#4E6861" VerticalAlignment="Center" Margin="14,0,6,0"/>
+         </Grid>
+         <DataTemplate.Triggers>
+          <DataTrigger Binding="{Binding Current}" Value="True">
+           <Setter TargetName="No" Property="Text" Value="▶"/><Setter TargetName="No" Property="Foreground" Value="#028662"/>
+           <Setter TargetName="Track" Property="Foreground" Value="#007B59"/>
+          </DataTrigger>
+         </DataTemplate.Triggers>
+        </DataTemplate>
+       </ListBox.ItemTemplate>
+      </ListBox>
+      <TextBlock Name="Empty" Text="连接音箱后显示内容" Foreground="#637B75" FontSize="15" TextWrapping="Wrap" TextAlignment="Center" HorizontalAlignment="Center" VerticalAlignment="Center" IsHitTestVisible="False"/>
+     </Grid>
+    </DockPanel>
+   </Border>
+  </Grid>
+ </DockPanel>
+</Window>

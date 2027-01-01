@@ -1,0 +1,13 @@
+*.exe
+*.pdb
+*.expected
+*.zip
+*.wav
+*.flac
+*.log
+__pycache__/
+.vs/
+bin/
+obj/
+*.txt
+/*.png

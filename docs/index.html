@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PlayBridge 中文版｜Windows 电脑通过 Wi-Fi 投送到 Sonos 音箱</title>
+<meta name="description" content="用 PlayBridge 将电脑声音无线投送到 Sonos Play:5。免费开源 Windows 中文播放器，支持 FLAC、播放队列、Sonos 歌单、收藏夹、独立音量和系统托盘后台播放。">
+<link rel="canonical" href="https://zzayoung.github.io/playbridge-sonos/">
+<link rel="alternate" hreflang="zh-CN" href="https://zzayoung.github.io/playbridge-sonos/">
+<link rel="alternate" hreflang="en" href="https://zzayoung.github.io/playbridge-sonos/en/">
+<link rel="alternate" hreflang="x-default" href="https://zzayoung.github.io/playbridge-sonos/en/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://zzayoung.github.io/playbridge-sonos/">
+<meta property="og:title" content="PlayBridge 中文版｜Windows 电脑通过 Wi-Fi 投送到 Sonos 音箱">
+<meta property="og:description" content="用 PlayBridge 将电脑声音无线投送到 Sonos Play:5。免费开源 Windows 中文播放器，支持 FLAC、播放队列、Sonos 歌单、收藏夹、独立音量和系统托盘后台播放。">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://zzayoung.github.io/playbridge-sonos/player.png">
+<meta property="og:image:width" content="1120">
+<meta property="og:image:height" content="770">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#113731">
+<link rel="stylesheet" href="site.css">
+<link rel="sitemap" type="application/xml" href="sitemap.xml">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"PlayBridge","url":"https://zzayoung.github.io/playbridge-sonos/","applicationCategory":"MultimediaApplication","operatingSystem":"Windows x64","inLanguage":"zh-CN","description":"用 PlayBridge 将电脑声音无线投送到 Sonos Play:5。免费开源 Windows 中文播放器，支持 FLAC、播放队列、Sonos 歌单、收藏夹、独立音量和系统托盘后台播放。","image":"https://zzayoung.github.io/playbridge-sonos/player.png","softwareVersion":"1.0.0","downloadUrl":"https://github.com/zzayoung/playbridge-sonos/releases/latest/download/PlayBridge.exe","license":"https://github.com/zzayoung/playbridge-sonos/blob/main/LICENSE","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"zzayoung","url":"https://github.com/zzayoung"}}</script>
+</head>
+<body>
+<nav><div class="wordmark"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M2 13v6 M8 7v18 M14 2v28 M20 10v12 M26 6v20 M31 13v6" stroke-width="3" stroke-linecap="round"/></svg>PlayBridge</div>
+<div class="links"><a href="#setup">快速上手</a><a href="en/">English</a><a href="https://github.com/zzayoung/playbridge-sonos">GitHub ↗</a></div></nav>
+<main><div class="hero"><div><div class="eyebrow">WINDOWS x64　 /　 MIT　 /　 v1.0.0</div>
+<h1>把电脑声音<span>无线送到 Sonos</span></h1>
+<p class="lead">电脑声音用 FLAC 无损投送，音箱里的歌单、收藏和播放队列也能直接管理。一个窗口，两边音量独立调节。</p>
+<div class="ctas"><a class="download" href="https://github.com/zzayoung/playbridge-sonos/releases/latest/download/PlayBridge.exe">下载 Windows 版 ↓</a><a href="https://github.com/zzayoung/playbridge-sonos/releases/latest">版本与校验值 ↗</a></div>
+<p class="fine">单文件免安装 · 简体中文界面 · 已在 Play:5 实测</p></div>
+<figure><img width="1120" height="770" src="player.png" alt="PlayBridge 中文界面展示模拟队列、Windows 音源、Sonos 音量和 FLAC 选项"></figure></div>
+<section id="setup"><h2>如何把 Windows 音频投到 Sonos</h2><ol><li><h3>选择音箱</h3><p>电脑和 Sonos 连到同一家用路由器。运行单文件程序，选房间后即可浏览队列、播放列表和收藏夹。</p></li>
+<li><h3>选择 Windows 输出</h3><p>要投送电脑声音，点「连接授权」，核对音箱并确认防火墙提示。选和播放器相同的输出设备，建议保留 FLAC 常规档。</p></li>
+<li><h3>开始投送，随时切回</h3><p>点「开始投送」会先暂停原音源。停止时可接着播原曲。点关闭可收至系统托盘，继续在后台播放。</p></li></ol></section>
+<section><h2>常见问题</h2><details open><summary>如何只让 Sonos 播网易云音乐？</summary><p>如果安装了 VB-CABLE，在 Windows 音量合成器里把网易云音乐输出设为 CABLE Input，再让 PlayBridge 选择同一个设备。其他应用可继续用原声卡。</p></details>
+<details><summary>能用原有的 Sonos 歌单和收藏吗？</summary><p>可以浏览、播放、添加、重命名、排序歌单，也能保存当前队列。收藏夹支持添加和取消收藏。只有服务目录的快捷方式，需要到 Sonos 网页播放器手动查找。</p></details>
+<details><summary>延迟有多低？</summary><p>电脑按 10 毫秒分块。实际听感还受网络和音箱缓冲影响。听歌建议先用 FLAC 常规档，游戏或视频可能会有明显延迟。</p></details>
+<details><summary>需要什么系统和网络？</summary><p>需要 Windows x64 和 .NET Framework 4.8，已在 Windows 11 与 Sonos Play:5 验证核心功能。音频通过局域网明文 HTTP 传输，请只在可信的家庭网络使用。</p></details></section></main>
+<footer><span>独立开源项目，与 Sonos 官方无隶属关系。</span><a href="https://github.com/zzayoung/playbridge-sonos/blob/main/README.zh-CN.md">完整使用说明 ↗</a><a href="https://github.com/zzayoung/playbridge-sonos/issues">反馈问题 ↗</a></footer>
+</body></html>

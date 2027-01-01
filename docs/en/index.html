@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PlayBridge – Stream Windows Audio to Sonos over Wi-Fi</title>
+<meta name="description" content="Play PC sound on a Sonos Play:5 over your LAN. Free open-source Windows controller with FLAC, queue editing, Sonos playlists, favorites and system tray playback.">
+<link rel="canonical" href="https://zzayoung.github.io/playbridge-sonos/en/">
+<link rel="alternate" hreflang="zh-CN" href="https://zzayoung.github.io/playbridge-sonos/">
+<link rel="alternate" hreflang="en" href="https://zzayoung.github.io/playbridge-sonos/en/">
+<link rel="alternate" hreflang="x-default" href="https://zzayoung.github.io/playbridge-sonos/en/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://zzayoung.github.io/playbridge-sonos/en/">
+<meta property="og:title" content="PlayBridge – Stream Windows Audio to Sonos over Wi-Fi">
+<meta property="og:description" content="Play PC sound on a Sonos Play:5 over your LAN. Free open-source Windows controller with FLAC, queue editing, Sonos playlists, favorites and system tray playback.">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://zzayoung.github.io/playbridge-sonos/player.png">
+<meta property="og:image:width" content="1120">
+<meta property="og:image:height" content="770">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#113731">
+<link rel="stylesheet" href="../site.css">
+<link rel="sitemap" type="application/xml" href="../sitemap.xml">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"PlayBridge","url":"https://zzayoung.github.io/playbridge-sonos/en/","applicationCategory":"MultimediaApplication","operatingSystem":"Windows x64","inLanguage":"zh-CN","description":"Play PC sound on a Sonos Play:5 over your LAN. Free open-source Windows controller with FLAC, queue editing, Sonos playlists, favorites and system tray playback.","image":"https://zzayoung.github.io/playbridge-sonos/player.png","softwareVersion":"1.0.0","downloadUrl":"https://github.com/zzayoung/playbridge-sonos/releases/latest/download/PlayBridge.exe","license":"https://github.com/zzayoung/playbridge-sonos/blob/main/LICENSE","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"zzayoung","url":"https://github.com/zzayoung"}}</script>
+</head>
+<body>
+<nav><div class="wordmark"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M2 13v6 M8 7v18 M14 2v28 M20 10v12 M26 6v20 M31 13v6" stroke-width="3" stroke-linecap="round"/></svg>PlayBridge</div>
+<div class="links"><a href="#setup">Get started</a><a href="../">中文</a><a href="https://github.com/zzayoung/playbridge-sonos">GitHub ↗</a></div></nav>
+<main><div class="hero"><div><div class="eyebrow">WINDOWS x64　 /　 MIT　 /　 v1.0.0</div>
+<h1>Stream PC audio<span>to Sonos over Wi-Fi</span></h1>
+<p class="lead">Play Windows audio in lossless FLAC. Control the queue, playlists, favorites and speaker volume from the same desktop app.</p>
+<div class="ctas"><a class="download" href="https://github.com/zzayoung/playbridge-sonos/releases/latest/download/PlayBridge.exe">Download for Windows ↓</a><a href="https://github.com/zzayoung/playbridge-sonos/releases/latest">Release notes ↗</a></div>
+<p class="fine">Portable EXE · Simplified Chinese interface · Tested on Play:5</p></div>
+<figure><img width="1120" height="770" src="../player.png" alt="PlayBridge desktop player with a fictional Sonos queue, Windows audio output and FLAC controls"></figure></div>
+<section id="setup"><h2>Play Windows audio on Sonos</h2><ol><li><h3>Choose a room</h3><p>Start the portable EXE on the same home LAN as your Sonos. Select a room to control playback or browse your Sonos playlists and favorites.</p></li>
+<li><h3>Choose the audio output</h3><p>For PC audio, select the Windows output your app uses. Approve the speaker-specific firewall prompt via 连接授权. Keep FLAC selected.</p></li>
+<li><h3>Cast, then switch back</h3><p>Click 开始投送 to pause the current source and cast. Click 停止投送 to return. Closing the window keeps playback running in the system tray.</p></li></ol></section>
+<section><h2>Common questions</h2><details open><summary>How can I hear only the Sonos speaker?</summary><p>Route your music app and PlayBridge to the same virtual output, such as CABLE Input if installed. If you choose a physical device, it may also play locally.</p></details>
+<details><summary>Can I edit my Sonos playlists?</summary><p>Yes. Browse saved lists, add songs, reorder, rename and save the queue. Edits affect your Sonos system. Favorites that point to service directories require a manual lookup in the Sonos web player.</p></details>
+<details><summary>How much delay is there?</summary><p>The bridge processes 10 ms audio blocks. Speaker buffering and the network add latency. Measured block size does not predict audible delay. Try regular FLAC first, especially for music.</p></details>
+<details><summary>What does it require?</summary><p>Windows x64 and .NET Framework 4.8. Tested with Windows 11 and Sonos Play:5. The UI is in Simplified Chinese. Local audio is sent over HTTP, so use a trusted home network.</p></details></section></main>
+<footer><span>Independent open-source project. No affiliation with Sonos, Inc.</span><a href="https://github.com/zzayoung/playbridge-sonos/blob/main/README.md">Full setup guide ↗</a><a href="https://github.com/zzayoung/playbridge-sonos/issues">Report an issue ↗</a></footer>
+</body></html>

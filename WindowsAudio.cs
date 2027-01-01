@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Runtime.InteropServices;
 using System.Threading;
@@ -76,7 +76,7 @@ sealed class Output {
     public int Rate, Channels;
     public bool Default;
     public float Level;
-    public override string ToString(){return Name+(Default?"  ·  系统默认":"");}
+    public override string ToString(){return Name+(Default?Lang.T("  ·  系统默认"):"");}
     public VolumeState Adjust(int? value,bool? mute) {
         var devices=(IDevices)new Enumerator();
         IDevice device=null;
@@ -152,8 +152,8 @@ sealed class Output {
             if (Marshal.ReadInt32(format,4)!=Rate || (Rate!=48000 && Rate!=44100)
                 || Marshal.ReadInt16(format,2)!=2 || Marshal.ReadInt16(format,14)!=32
                 || (Marshal.ReadInt16(format)!=3 && !(Marshal.ReadInt16(format)==-2 && Marshal.ReadInt32(format,24)==3)))
-                throw new Exception("请在 Windows 声音设置中选择 44.1 或 48 kHz、双声道，然后刷新。");
-            if (cableTest && !Name.StartsWith("CABLE Input")) throw new Exception("自测需要 VB-CABLE。");
+                throw new Exception(Lang.T("请在 Windows 声音设置中选择 44.1 或 48 kHz、双声道，然后刷新。"));
+            if (cableTest && !Name.StartsWith("CABLE Input")) throw new Exception(Lang.T("自测需要 VB-CABLE。"));
             capture.Initialize(0,0x00020000|0x00040000,500000,0,format,IntPtr.Zero);
             capture.SetEvent(ready.SafeWaitHandle.DangerousGetHandle());
             capture.Service(ref readId,out reader);

@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Diagnostics;
 using System.IO;
 using System.Net;
@@ -15,7 +15,7 @@ static class Firewall {
             foreach(dynamic rule in policy.Rules) {
                 if(!string.Equals((string)rule.ApplicationName,exe,StringComparison.OrdinalIgnoreCase)
                     || !rule.Enabled || rule.Direction!=1 || rule.Protocol!=6)continue;
-                if(rule.Action==0)return "Windows 已阻止音箱回连。点「连接授权」只允许这台音箱访问。";
+                if(rule.Action==0)return Lang.T("Windows 已阻止音箱回连。点「连接授权」只允许这台音箱访问。");
                 string remote=rule.RemoteAddresses;
                 string host=ip.ToString();
                 if((remote==host || remote==host+"-"+host || remote==host+"/255.255.255.255" || remote==host+"/32")
@@ -23,13 +23,13 @@ static class Firewall {
             }
             if(matched)return null;
         } catch(Exception) {}
-        return "首次使用请点「连接授权」，只允许所选音箱访问本程序。";
+        return Lang.T("首次使用请点「连接授权」，只允许所选音箱访问本程序。");
     }
 
     // Run only on an explicit user request. Match this binary and its automatic TCP
     // rule. If Windows has also granted unrestricted UDP, narrow it to Sonos SSDP.
     public static bool Grant(IPAddress ip) {
-        if(!Speaker.Home(ip))throw new Exception("请重新搜索局域网音箱。");
+        if(!Speaker.Home(ip))throw new Exception(Lang.T("请重新搜索局域网音箱。"));
         string command=@"$ErrorActionPreference='Stop'
 $exe='"+exe.Replace("'","''")+@"'
 $name='"+RuleName+@"'

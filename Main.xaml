@@ -1,5 +1,5 @@
-<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="PlayBridge  ·  Sonos" Width="1120" Height="798" MinWidth="936" MinHeight="540"
+﻿<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="PlayBridge" Width="1120" Height="798" MinWidth="970" MinHeight="570"
         Background="#F6F7F5" Foreground="#152C2B" FontSize="14" FontFamily="Microsoft YaHei UI"
         WindowStartupLocation="CenterScreen" TextOptions.TextFormattingMode="Display" UseLayoutRounding="True">
  <Window.Resources>
@@ -9,7 +9,7 @@
    <Setter Property="Template">
     <Setter.Value><ControlTemplate TargetType="Button">
      <Border CornerRadius="8" Background="{TemplateBinding Background}" Padding="{TemplateBinding Padding}">
-      <ContentPresenter VerticalAlignment="Center" HorizontalAlignment="Center"/>
+      <Viewbox StretchDirection="DownOnly"><ContentPresenter VerticalAlignment="Center" HorizontalAlignment="Center"/></Viewbox>
      </Border>
      <ControlTemplate.Triggers>
       <Trigger Property="IsMouseOver" Value="True"><Setter Property="Opacity" Value="0.80"/></Trigger>
@@ -63,7 +63,7 @@
    <Setter Property="Cursor" Value="Hand"/><Setter Property="FontWeight" Value="DemiBold"/>
    <Setter Property="Foreground" Value="#697E7B"/>
    <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="RadioButton">
-    <Border Name="Tab" Padding="0,13,0,12" Margin="0,0,22,0" BorderThickness="0,0,0,3" BorderBrush="Transparent" Background="Transparent">
+    <Border Name="Tab" Padding="0,12,0,11" Margin="0,0,15,0" BorderThickness="0,0,0,3" BorderBrush="Transparent" Background="Transparent">
      <ContentPresenter/>
     </Border>
     <ControlTemplate.Triggers>
@@ -72,46 +72,74 @@
     </ControlTemplate.Triggers>
    </ControlTemplate></Setter.Value></Setter>
   </Style>
+ <Style x:Key="Card" TargetType="Button">
+  <Setter Property="Cursor" Value="Hand"/>
+  <Setter Property="Margin" Value="8"/>
+  <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button">
+   <Border Name="Tile" Background="White" BorderBrush="#DCE6E2" BorderThickness="1" CornerRadius="18" Padding="12">
+    <ContentPresenter/>
+   </Border>
+   <ControlTemplate.Triggers>
+    <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Tile" Property="BorderBrush" Value="#13866C"/><Setter TargetName="Tile" Property="Background" Value="#F7FFFB"/></Trigger>
+    <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Tile" Property="BorderBrush" Value="#10846D"/></Trigger>
+    <Trigger Property="IsPressed" Value="True"><Setter TargetName="Tile" Property="Background" Value="#E1F3ED"/></Trigger>
+   </ControlTemplate.Triggers>
+  </ControlTemplate></Setter.Value></Setter>
+ </Style>
+ <Style TargetType="Slider">
+  <Setter Property="Height" Value="26"/><Setter Property="IsMoveToPointEnabled" Value="True"/>
+  <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Slider">
+   <Grid Background="Transparent"><Track Name="PART_Track" VerticalAlignment="Center">
+    <Track.DecreaseRepeatButton><RepeatButton Command="Slider.DecreaseLarge"><RepeatButton.Template><ControlTemplate><Border CornerRadius="2" Height="5" Background="#008268"/></ControlTemplate></RepeatButton.Template></RepeatButton></Track.DecreaseRepeatButton>
+    <Track.Thumb><Thumb Cursor="Hand"><Thumb.Template><ControlTemplate><Ellipse Width="16" Height="16" Fill="#0A765F" Stroke="White" StrokeThickness="2"/></ControlTemplate></Thumb.Template></Thumb></Track.Thumb>
+    <Track.IncreaseRepeatButton><RepeatButton Command="Slider.IncreaseLarge"><RepeatButton.Template><ControlTemplate><Border CornerRadius="2" Height="5" Background="#D7E5DF"/></ControlTemplate></RepeatButton.Template></RepeatButton></Track.IncreaseRepeatButton>
+   </Track></Grid>
+  </ControlTemplate></Setter.Value></Setter>
+ </Style>
  </Window.Resources>
- <DockPanel Background="#F6F7F5">
-  <Border DockPanel.Dock="Top" Background="#102D2D" Padding="22,12">
-   <DockPanel LastChildFill="True">
+ <DockPanel Background="#F5F7F5">
+  <Border DockPanel.Dock="Top" Background="#103632" Padding="26,14">
+   <DockPanel>
      <StackPanel Orientation="Horizontal" DockPanel.Dock="Left">
       <Path Data="M 0,12 L 0,19 M 6,6 L 6,25 M 12,0 L 12,31 M 18,9 L 18,22 M 24,4 L 24,27 M 30,12 L 30,19"
        Stroke="#90F7CD" StrokeThickness="3.5" StrokeStartLineCap="Round" StrokeEndLineCap="Round" VerticalAlignment="Center" Margin="2,0,14,0"/>
       <TextBlock Text="PlayBridge" FontFamily="Segoe UI" FontSize="24" Foreground="White" FontWeight="SemiBold" VerticalAlignment="Center"/>
      </StackPanel>
-
     <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
-     <TextBlock Name="State" Foreground="#A5F0D3" VerticalAlignment="Center" Text="正在查找音箱" Margin="20,0"/>
+     <Button Name="StopCast" Content="停止投送" Background="#C8F6E5" Padding="12,6" Margin="0,0,12,0" Visibility="Collapsed"/>
+     <ComboBox Name="Language" Width="130" FontSize="12.5" Margin="0,0,10,0" ToolTip="Language"/>
      <Button Name="Tray" Content="收至托盘" Foreground="#EBFFFA" Background="#294844" FontSize="12"/>
      <Button Name="Quit" Content="退出" Foreground="#BAD7D0" FontSize="12" Margin="5,0,0,0"/>
     </StackPanel>
-    <StackPanel MaxWidth="340" Margin="26,0,0,0" VerticalAlignment="Center" HorizontalAlignment="Left">
-    <Border Background="#42635F" Margin="0,0,0,5" CornerRadius="3" Height="6" Name="Bar">
-     <Border Background="#80EEC1" CornerRadius="3" HorizontalAlignment="Left" Name="Level" Width="0"/>
-    </Border>
-    <TextBlock Name="Stats" Text="WASAPI  ·  立体声" Foreground="#BED1CD" FontSize="12.5"/>
-
+    <StackPanel DockPanel.Dock="Left" Margin="32,0,22,0" VerticalAlignment="Center">
+     <TextBlock Name="State" Foreground="#A0F3D3" Text="正在查找音箱" FontWeight="DemiBold"/>
+     <TextBlock Name="Rate" Foreground="#C4DAD5" Text="发送  —" FontSize="12" Margin="0,3,0,0" ToolTip="本窗口每秒写入的音频数据量"/>
+    </StackPanel>
+    <StackPanel VerticalAlignment="Center" Margin="0,0,18,0">
+     <TextBlock Name="Stats" Foreground="#E0EFE9" FontSize="13" TextTrimming="CharacterEllipsis"/>
+     <Border Background="#42635F" Margin="0,7,0,0" CornerRadius="3" Height="5" Name="Bar" Visibility="Collapsed">
+      <Border Background="#81EFC3" CornerRadius="3" HorizontalAlignment="Left" Name="Level" Width="0"/>
+     </Border>
     </StackPanel>
    </DockPanel>
   </Border>
-  <Grid>
-   <Grid.ColumnDefinitions><ColumnDefinition Width="43*" MinWidth="426" MaxWidth="520"/><ColumnDefinition Width="57*"/></Grid.ColumnDefinitions>
-   <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
-    <StackPanel Margin="20,10,20,14">
-   <DockPanel LastChildFill="False">
-    <TextBlock Text="播放房间" FontWeight="DemiBold" VerticalAlignment="Center"/>
-    <Button Name="Groups" Content="分组" DockPanel.Dock="Right" Padding="0,5" Margin="18,0,0,0" FontSize="12.5"/>
-    <Button Name="Refresh" Content="重新搜索" DockPanel.Dock="Right" Padding="0,5" FontSize="12.5"/>
-    <Button Name="Firewall" Content="连接授权" DockPanel.Dock="Right" Padding="0,5" Margin="0,0,18,0" FontSize="12.5"/>
-   </DockPanel>
-   <ComboBox Name="Rooms" Margin="0,5,0,0"/>
+  <Border DockPanel.Dock="Top" Background="White" BorderBrush="#DDE7E2" BorderThickness="0,0,0,1" Padding="26,12">
+   <StackPanel>
+    <DockPanel>
+     <TextBlock Text="播放房间" FontWeight="DemiBold" VerticalAlignment="Center" Margin="0,0,20,0"/>
+     <ComboBox Name="Rooms" Width="264" DockPanel.Dock="Left"/>
+     <Button Name="Refresh" Content="重新搜索" Margin="10,0,0,0"/>
+     <Button Name="Groups" Content="分组"/>
+     <TextBlock Name="Route" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" Foreground="#556F69" Margin="12,0,0,0" TextAlignment="Right"/>
+    </DockPanel>
    <DockPanel Name="Manual" Margin="0,7,0,0" Visibility="Collapsed">
     <Button Name="Add" DockPanel.Dock="Right" Content="按 IP 添加" Margin="8,0,0,0"/>
     <TextBox Name="Address" Padding="8,5" ToolTip="Sonos 的局域网 IPv4 地址"/>
    </DockPanel>
-   <Grid Name="VolumeRow" Margin="0,8,0,0" IsEnabled="False">
+    <Grid Margin="0,11,0,0">
+     <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="40"/><ColumnDefinition/></Grid.ColumnDefinitions>
+     <Border Grid.Column="1" Width="1" Background="#DAE6DF"/>
+   <Grid Name="VolumeRow"  IsEnabled="False">
     <Grid.ColumnDefinitions>
      <ColumnDefinition Width="94"/><ColumnDefinition Width="38"/><ColumnDefinition Width="32"/>
      <ColumnDefinition Width="*"/><ColumnDefinition Width="32"/><ColumnDefinition Width="84"/>
@@ -122,33 +150,133 @@
     <Slider Grid.Column="3" Name="Volume" Minimum="0" Maximum="100" IsSnapToTickEnabled="True" TickFrequency="1"
             SmallChange="1" LargeChange="2" Margin="10,0" VerticalAlignment="Center" ToolTip="调节所选 播放房间的音量" AutomationProperties.Name="Sonos 音量"/>
     <Button Grid.Column="4" Name="Louder" Content="+" FontFamily="Segoe UI" FontSize="19" Height="32" Padding="0" Background="#E2EAE6" ToolTip="音箱音量加一"/>
-    <Button Grid.Column="5" Name="Mute" Content="静音" Height="32" Margin="10,0,0,0" Padding="0" Background="#E2EAE6" FontSize="13"/>
+    <Button Grid.Column="5" Name="Mute" Content="静音" Height="32" Margin="10,0,0,0" Padding="3" Background="#E2EAE6" FontSize="13"/>
+   </Grid>   <Grid Name="PCVolumeRow" Grid.Column="2" IsEnabled="False">
+    <Grid.ColumnDefinitions>
+     <ColumnDefinition Width="94"/><ColumnDefinition Width="38"/><ColumnDefinition Width="32"/>
+     <ColumnDefinition Width="*"/><ColumnDefinition Width="32"/><ColumnDefinition Width="84"/>
+    </Grid.ColumnDefinitions>
+    <TextBlock Text="Windows 音量" FontWeight="DemiBold" VerticalAlignment="Center"/>
+    <TextBlock Grid.Column="1" Name="PCVolumeText" Text="—" FontFamily="Segoe UI" FontSize="17" FontWeight="SemiBold" Foreground="#087761" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+    <Button Grid.Column="2" Name="PCQuieter" Content="−" FontFamily="Segoe UI" FontSize="20" Height="32" Padding="0" Background="#E2EAE6" ToolTip="电脑音量减一"/>
+    <Slider Grid.Column="3" Name="PCVolume" Minimum="0" Maximum="100" IsSnapToTickEnabled="True" TickFrequency="1"
+            SmallChange="1" LargeChange="2" Margin="10,0" VerticalAlignment="Center" ToolTip="调节所选 Windows 输出设备的主音量" AutomationProperties.Name="Windows 音量"/>
+    <Button Grid.Column="4" Name="PCLouder" Content="+" FontFamily="Segoe UI" FontSize="19" Height="32" Padding="0" Background="#E2EAE6" ToolTip="电脑音量加一"/>
+    <Button Grid.Column="5" Name="PCMute" Content="静音" Height="32" Margin="10,0,0,0" Padding="3" Background="#E2EAE6" FontSize="13"/>
    </Grid>
+    </Grid>
+   </StackPanel>
+  </Border>
+  <Grid Margin="26,0,26,20">
+   <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition/></Grid.RowDefinitions>
+   <Viewbox StretchDirection="DownOnly" HorizontalAlignment="Left"><StackPanel Name="Navigation" Orientation="Horizontal" Margin="0,8,0,12" Visibility="Collapsed">
+    <Button Name="Home" Content="‹  全部方式" Padding="14,7" Margin="0,0,26,0" Background="#E2EDE9"/>
+<RadioButton Name="GoCast" Content="电脑投送" Style="{StaticResource Nav}" FontSize="15"/>
+<RadioButton Name="GoSonos" Content="Sonos 播放" Style="{StaticResource Nav}" FontSize="15"/>
+<RadioButton Name="GoCloud" Content="网易云音乐" Style="{StaticResource Nav}" FontSize="15"/>
+<RadioButton Name="GoLine" Content="线路输入" Style="{StaticResource Nav}" FontSize="15"/>
 
-   <Border Name="Player" Background="#E5EFEB" CornerRadius="12" Padding="14,13" Margin="0,12,0,12">
-    <StackPanel>
-     <DockPanel>
-      <Grid DockPanel.Dock="Left" Width="68" Height="68" Margin="0,0,14,0">
-       <Border Background="#143936" CornerRadius="7"/>
-       <Ellipse Width="52" Height="52" Stroke="#488577" StrokeThickness="1.5"/>
-       <Ellipse Width="40" Height="40" Stroke="#35665D" StrokeThickness="1.5"/>
-       <Ellipse Width="23" Height="23" Fill="#77DEB9"/><Ellipse Width="6" Height="6" Fill="#123633"/>
-       <Image Name="Cover" Stretch="UniformToFill"/>
-      </Grid>
+   </StackPanel></Viewbox>
+   <ScrollViewer Grid.Row="1" Name="Chooser" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+    <StackPanel VerticalAlignment="Center" Margin="2,24,2,26">
+     <TextBlock Text="选择播放方式" FontSize="29" FontWeight="DemiBold" Margin="6,0,0,20"/>
+     <UniformGrid Rows="1" Columns="4" Margin="-2,0">
+<Button Name="ChooseCast" Style="{StaticResource Card}" AutomationProperties.Name="电脑投送">
+     <StackPanel>
+      <Border Background="#CFF1E4" CornerRadius="12" Height="188"><Viewbox Margin="8"><Canvas Width="220" Height="168"><Ellipse Width="134" Height="134" Canvas.Left="43" Canvas.Top="16" Fill="#39FFFFFF"/><Path Data="M82 139 H138 M110 118 V136" Stroke="#11614F" StrokeThickness="6" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round"/><Rectangle Canvas.Left="36" Canvas.Top="33" Width="148" Height="90" RadiusX="10" RadiusY="10" Fill="#11614F"/><Path Data="M63 74 V82 M76 64 V92 M89 54 V102 M102 68 V88 M115 60 V96 M128 49 V107 M141 63 V93 M154 73 V83" Stroke="#96F5C9" StrokeThickness="5" StrokeStartLineCap="Round" StrokeEndLineCap="Round"/></Canvas></Viewbox></Border>
+      <DockPanel Margin="8,16,7,5"><TextBlock DockPanel.Dock="Right" Text="→" Foreground="#11614F" FontSize="20"/>
+       <TextBlock Text="电脑投送" FontSize="17" TextWrapping="Wrap" FontWeight="DemiBold" Foreground="#163632"/></DockPanel>
+      <TextBlock Text="让电脑声音从音箱播放" FontSize="13" TextWrapping="Wrap" Foreground="#536963" Margin="8,0,0,13"/>
+     </StackPanel>
+    </Button><Button Name="ChooseSonos" Style="{StaticResource Card}" AutomationProperties.Name="Sonos 播放">
+     <StackPanel>
+      <Border Background="#FFE5BD" CornerRadius="12" Height="188"><Viewbox Margin="8"><Canvas Width="220" Height="168"><Ellipse Width="134" Height="134" Canvas.Left="43" Canvas.Top="16" Fill="#39FFFFFF"/><Rectangle Canvas.Left="41" Canvas.Top="42" Width="138" Height="88" RadiusX="18" RadiusY="18" Fill="#412E26"/><Rectangle Canvas.Left="41" Canvas.Top="36" Width="138" Height="86" RadiusX="18" RadiusY="18" Fill="#FFEBC8" Stroke="#834A1C" StrokeThickness="6" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round"/><Ellipse Width="3" Height="3" Fill="#834A1C" Canvas.Left="52" Canvas.Top="50"/><Ellipse Width="3" Height="3" Fill="#834A1C" Canvas.Left="52" Canvas.Top="58"/><Ellipse Width="3" Height="3" Fill="#834A1C" Canvas.Left="52" Canvas.Top="66"/><Ellipse Width="3" Height="3" Fill="#834A1C" Canvas.Left="52" Canvas.Top="74"/><Ellipse Width="3" Height="3" Fill="#834A1C" Canvas.Left="52" Canvas.Top="82"/><Ellipse Width="3" Height="3" Fill="#834A1C" Canvas.Left="52" Canvas.Top="90"/><Ellipse Width="3" Height="3" Fill="#834A1C" Canvas.Left="52" Canvas.Top="98"/><Ellipse Width="3" Height="3" Fill="#834A1C" Canvas.Left="52" Canvas.Top="106"/><Ellipse Width="3" Height="3" Fill="#834A1C" Canvas.Left="60" Canvas.Top="50"/><Ellipse Width="3" Height="3" Fill="#834A1C" Canvas.Left="60" Canvas.Top="58"/><Ellipse Width="3" Height="3" Fill="#834A1C" Canvas.Left="60" Canvas.Top="66"/><Ellipse Width="3" Height="3" Fill="#834A1C" Canvas.Left="60" Canvas.Top="74"/><Ellipse Width="3" Height="3" Fill="#834A1C" Canvas.Left="60" Canvas.Top="82"/><Ellipse Width="3" Height="3" Fill="#834A1C" Canvas.Left="60" Canvas.Top="90"/><Ellipse Width="3" Height="3" Fill="#834A1C" Canvas.Left="60" Canvas.Top="98"/><Ellipse Width="3" Height="3" Fill="#834A1C" Canvas.Left="60" Canvas.Top="106"/><Ellipse Width="3" Height="3" Fill="#834A1C" Canvas.Left="68" Canvas.Top="50"/><Ellipse Width="3" Height="3" Fill="#834A1C" Canvas.Left="68" Canvas.Top="58"/><Ellipse Width="3" Height="3" Fill="#834A1C" Canvas.Left="68" Canvas.Top="66"/><Ellipse Width="3" Height="3" Fill="#834A1C" Canvas.Left="68" Canvas.Top="74"/><Ellipse Width="3" Height="3" Fill="#834A1C" Canvas.Left="68" Canvas.Top="82"/><Ellipse Width="3" Height="3" Fill="#834A1C" Canvas.Left="68" Canvas.Top="90"/><Ellipse Width="3" Height="3" Fill="#834A1C" Canvas.Left="68" Canvas.Top="98"/><Ellipse Width="3" Height="3" Fill="#834A1C" Canvas.Left="68" Canvas.Top="106"/><Ellipse Width="3" Height="3" Fill="#834A1C" Canvas.Left="76" Canvas.Top="50"/><Ellipse Width="3" Height="3" Fill="#834A1C" Canvas.Left="76" Canvas.Top="58"/><Ellipse Width="3" Height="3" Fill="#834A1C" Canvas.Left="76" Canvas.Top="66"/><Ellipse Width="3" Height="3" Fill="#834A1C" Canvas.Left="76" Canvas.Top="74"/><Ellipse Width="3" Height="3" Fill="#834A1C" Canvas.Left="76" Canvas.Top="82"/><Ellipse Width="3" Height="3" Fill="#834A1C" Canvas.Left="76" Canvas.Top="90"/><Ellipse Width="3" Height="3" Fill="#834A1C" Canvas.Left="76" Canvas.Top="98"/><Ellipse Width="3" Height="3" Fill="#834A1C" Canvas.Left="76" Canvas.Top="106"/><Ellipse Width="3" Height="3" Fill="#834A1C" Canvas.Left="84" Canvas.Top="50"/><Ellipse Width="3" Height="3" Fill="#834A1C" Canvas.Left="84" Canvas.Top="58"/><Ellipse Width="3" Height="3" Fill="#834A1C" Canvas.Left="84" Canvas.Top="66"/><Ellipse Width="3" Height="3" Fill="#834A1C" Canvas.Left="84" Canvas.Top="90"/><Ellipse Width="3" Height="3" Fill="#834A1C" Canvas.Left="84" Canvas.Top="98"/><Ellipse Width="3" Height="3" Fill="#834A1C" Canvas.Left="84" Canvas.Top="106"/><Ellipse Width="3" Height="3" Fill="#834A1C" Canvas.Left="92" Canvas.Top="50"/><Ellipse Width="3" Height="3" Fill="#834A1C" Canvas.Left="92" Canvas.Top="58"/><Ellipse Width="3" Height="3" Fill="#834A1C" Canvas.Left="92" Canvas.Top="66"/><Ellipse Width="3" Height="3" Fill="#834A1C" Canvas.Left="92" Canvas.Top="90"/><Ellipse Width="3" Height="3" Fill="#834A1C" Canvas.Left="92" Canvas.Top="98"/><Ellipse Width="3" Height="3" Fill="#834A1C" Canvas.Left="92" Canvas.Top="106"/><Ellipse Width="3" Height="3" Fill="#834A1C" Canvas.Left="100" Canvas.Top="50"/><Ellipse Width="3" Height="3" Fill="#834A1C" Canvas.Left="100" Canvas.Top="58"/><Ellipse Width="3" Height="3" Fill="#834A1C" Canvas.Left="100" Canvas.Top="66"/><Ellipse Width="3" Height="3" Fill="#834A1C" Canvas.Left="100" Canvas.Top="90"/><Ellipse Width="3" Height="3" Fill="#834A1C" Canvas.Left="100" Canvas.Top="98"/><Ellipse Width="3" Height="3" Fill="#834A1C" Canvas.Left="100" Canvas.Top="106"/><Ellipse Width="3" Height="3" Fill="#834A1C" Canvas.Left="108" Canvas.Top="50"/><Ellipse Width="3" Height="3" Fill="#834A1C" Canvas.Left="108" Canvas.Top="58"/><Ellipse Width="3" Height="3" Fill="#834A1C" Canvas.Left="108" Canvas.Top="66"/><Ellipse Width="3" Height="3" Fill="#834A1C" Canvas.Left="108" Canvas.Top="90"/><Ellipse Width="3" Height="3" Fill="#834A1C" Canvas.Left="108" Canvas.Top="98"/><Ellipse Width="3" Height="3" Fill="#834A1C" Canvas.Left="108" Canvas.Top="106"/><Ellipse Width="3" Height="3" Fill="#834A1C" Canvas.Left="116" Canvas.Top="50"/><Ellipse Width="3" Height="3" Fill="#834A1C" Canvas.Left="116" Canvas.Top="58"/><Ellipse Width="3" Height="3" Fill="#834A1C" Canvas.Left="116" Canvas.Top="66"/><Ellipse Width="3" Height="3" Fill="#834A1C" Canvas.Left="116" Canvas.Top="90"/><Ellipse Width="3" Height="3" Fill="#834A1C" Canvas.Left="116" Canvas.Top="98"/><Ellipse Width="3" Height="3" Fill="#834A1C" Canvas.Left="116" Canvas.Top="106"/><Ellipse Width="3" Height="3" Fill="#834A1C" Canvas.Left="124" Canvas.Top="50"/><Ellipse Width="3" Height="3" Fill="#834A1C" Canvas.Left="124" Canvas.Top="58"/><Ellipse Width="3" Height="3" Fill="#834A1C" Canvas.Left="124" Canvas.Top="66"/><Ellipse Width="3" Height="3" Fill="#834A1C" Canvas.Left="124" Canvas.Top="90"/><Ellipse Width="3" Height="3" Fill="#834A1C" Canvas.Left="124" Canvas.Top="98"/><Ellipse Width="3" Height="3" Fill="#834A1C" Canvas.Left="124" Canvas.Top="106"/><Ellipse Width="3" Height="3" Fill="#834A1C" Canvas.Left="132" Canvas.Top="50"/><Ellipse Width="3" Height="3" Fill="#834A1C" Canvas.Left="132" Canvas.Top="58"/><Ellipse Width="3" Height="3" Fill="#834A1C" Canvas.Left="132" Canvas.Top="66"/><Ellipse Width="3" Height="3" Fill="#834A1C" Canvas.Left="132" Canvas.Top="90"/><Ellipse Width="3" Height="3" Fill="#834A1C" Canvas.Left="132" Canvas.Top="98"/><Ellipse Width="3" Height="3" Fill="#834A1C" Canvas.Left="132" Canvas.Top="106"/><Ellipse Width="3" Height="3" Fill="#834A1C" Canvas.Left="140" Canvas.Top="50"/><Ellipse Width="3" Height="3" Fill="#834A1C" Canvas.Left="140" Canvas.Top="58"/><Ellipse Width="3" Height="3" Fill="#834A1C" Canvas.Left="140" Canvas.Top="66"/><Ellipse Width="3" Height="3" Fill="#834A1C" Canvas.Left="140" Canvas.Top="74"/><Ellipse Width="3" Height="3" Fill="#834A1C" Canvas.Left="140" Canvas.Top="82"/><Ellipse Width="3" Height="3" Fill="#834A1C" Canvas.Left="140" Canvas.Top="90"/><Ellipse Width="3" Height="3" Fill="#834A1C" Canvas.Left="140" Canvas.Top="98"/><Ellipse Width="3" Height="3" Fill="#834A1C" Canvas.Left="140" Canvas.Top="106"/><Ellipse Width="3" Height="3" Fill="#834A1C" Canvas.Left="148" Canvas.Top="50"/><Ellipse Width="3" Height="3" Fill="#834A1C" Canvas.Left="148" Canvas.Top="58"/><Ellipse Width="3" Height="3" Fill="#834A1C" Canvas.Left="148" Canvas.Top="66"/><Ellipse Width="3" Height="3" Fill="#834A1C" Canvas.Left="148" Canvas.Top="74"/><Ellipse Width="3" Height="3" Fill="#834A1C" Canvas.Left="148" Canvas.Top="82"/><Ellipse Width="3" Height="3" Fill="#834A1C" Canvas.Left="148" Canvas.Top="90"/><Ellipse Width="3" Height="3" Fill="#834A1C" Canvas.Left="148" Canvas.Top="98"/><Ellipse Width="3" Height="3" Fill="#834A1C" Canvas.Left="148" Canvas.Top="106"/><Ellipse Width="3" Height="3" Fill="#834A1C" Canvas.Left="156" Canvas.Top="50"/><Ellipse Width="3" Height="3" Fill="#834A1C" Canvas.Left="156" Canvas.Top="58"/><Ellipse Width="3" Height="3" Fill="#834A1C" Canvas.Left="156" Canvas.Top="66"/><Ellipse Width="3" Height="3" Fill="#834A1C" Canvas.Left="156" Canvas.Top="74"/><Ellipse Width="3" Height="3" Fill="#834A1C" Canvas.Left="156" Canvas.Top="82"/><Ellipse Width="3" Height="3" Fill="#834A1C" Canvas.Left="156" Canvas.Top="90"/><Ellipse Width="3" Height="3" Fill="#834A1C" Canvas.Left="156" Canvas.Top="98"/><Ellipse Width="3" Height="3" Fill="#834A1C" Canvas.Left="156" Canvas.Top="106"/><Ellipse Width="3" Height="3" Fill="#834A1C" Canvas.Left="164" Canvas.Top="50"/><Ellipse Width="3" Height="3" Fill="#834A1C" Canvas.Left="164" Canvas.Top="58"/><Ellipse Width="3" Height="3" Fill="#834A1C" Canvas.Left="164" Canvas.Top="66"/><Ellipse Width="3" Height="3" Fill="#834A1C" Canvas.Left="164" Canvas.Top="74"/><Ellipse Width="3" Height="3" Fill="#834A1C" Canvas.Left="164" Canvas.Top="82"/><Ellipse Width="3" Height="3" Fill="#834A1C" Canvas.Left="164" Canvas.Top="90"/><Ellipse Width="3" Height="3" Fill="#834A1C" Canvas.Left="164" Canvas.Top="98"/><Ellipse Width="3" Height="3" Fill="#834A1C" Canvas.Left="164" Canvas.Top="106"/><TextBlock Canvas.Left="89" Canvas.Top="71" Text="SONOS" FontSize="12" FontFamily="Segoe UI" FontWeight="Bold" Foreground="#523421"/></Canvas></Viewbox></Border>
+      <DockPanel Margin="8,16,7,5"><TextBlock DockPanel.Dock="Right" Text="→" Foreground="#834A1C" FontSize="20"/>
+       <TextBlock Text="Sonos 播放" FontSize="17" TextWrapping="Wrap" FontWeight="DemiBold" Foreground="#163632"/></DockPanel>
+      <TextBlock Text="队列、歌单与收藏夹" FontSize="13" TextWrapping="Wrap" Foreground="#536963" Margin="8,0,0,13"/>
+     </StackPanel>
+    </Button><Button Name="ChooseCloud" Style="{StaticResource Card}" AutomationProperties.Name="网易云音乐">
+     <StackPanel>
+      <Border Background="#FDDAD7" CornerRadius="12" Height="188"><Viewbox Margin="8"><Canvas Width="220" Height="168"><Ellipse Width="134" Height="134" Canvas.Left="43" Canvas.Top="16" Fill="#39FFFFFF"/><Ellipse Width="112" Height="112" Canvas.Left="78" Canvas.Top="28" Fill="#53202D"/><Ellipse Width="98" Height="98" Canvas.Left="85" Canvas.Top="35" Fill="#82343D"/><Ellipse Width="94" Height="94" Canvas.Left="87" Canvas.Top="37" Fill="#53202D"/><Ellipse Width="80" Height="80" Canvas.Left="94" Canvas.Top="44" Fill="#82343D"/><Ellipse Width="76" Height="76" Canvas.Left="96" Canvas.Top="46" Fill="#53202D"/><Ellipse Width="48" Height="48" Canvas.Left="110" Canvas.Top="60" Fill="#FE8376"/><Ellipse Width="12" Height="12" Canvas.Left="128" Canvas.Top="78" Fill="#FDDAD7"/><Rectangle Width="94" Height="110" RadiusX="9" RadiusY="9" Canvas.Left="32" Canvas.Top="29" Fill="#D9454E"/><Path Data="M67 101 V66 L106 58 V94 M69 75 L106 67" Stroke="White" StrokeThickness="5" StrokeLineJoin="Round"/><Ellipse Canvas.Left="49" Canvas.Top="93" Width="20" Height="15" Fill="White"/><Ellipse Canvas.Left="88" Canvas.Top="86" Width="20" Height="15" Fill="White"/></Canvas></Viewbox></Border>
+      <DockPanel Margin="8,16,7,5"><TextBlock DockPanel.Dock="Right" Text="→" Foreground="#AC3B3C" FontSize="20"/>
+       <TextBlock Text="网易云音乐" FontSize="17" TextWrapping="Wrap" FontWeight="DemiBold" Foreground="#163632"/></DockPanel>
+      <TextBlock Text="音箱收藏与账号授权" FontSize="13" TextWrapping="Wrap" Foreground="#536963" Margin="8,0,0,13"/>
+     </StackPanel>
+    </Button><Button Name="ChooseLine" Style="{StaticResource Card}" AutomationProperties.Name="线路输入">
+     <StackPanel>
+      <Border Background="#E1DFFA" CornerRadius="12" Height="188"><Viewbox Margin="8"><Canvas Width="220" Height="168"><Ellipse Width="134" Height="134" Canvas.Left="43" Canvas.Top="16" Fill="#39FFFFFF"/><Path Data="M66 71 V100 C66 155 155 155 155 100 V71" Stroke="#524489" StrokeThickness="6" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round"/><Path Data="M66 27 V64" Stroke="#524489" StrokeThickness="6" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round"/><Rectangle Canvas.Left="53" Canvas.Top="54" Width="26" Height="43" RadiusX="7" RadiusY="7" Fill="#524489"/><Path Data="M56 68 h20 M56 75 h20 M62 38 h8" Stroke="#C9C3FF" StrokeThickness="3"/><Path Data="M155 27 V64" Stroke="#524489" StrokeThickness="6" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round"/><Rectangle Canvas.Left="142" Canvas.Top="54" Width="26" Height="43" RadiusX="7" RadiusY="7" Fill="#524489"/><Path Data="M145 68 h20 M145 75 h20 M151 38 h8" Stroke="#C9C3FF" StrokeThickness="3"/></Canvas></Viewbox></Border>
+      <DockPanel Margin="8,16,7,5"><TextBlock DockPanel.Dock="Right" Text="→" Foreground="#524489" FontSize="20"/>
+       <TextBlock Text="线路输入" FontSize="17" TextWrapping="Wrap" FontWeight="DemiBold" Foreground="#163632"/></DockPanel>
+      <TextBlock Text="播放接入音箱的设备" FontSize="13" TextWrapping="Wrap" Foreground="#536963" Margin="8,0,0,13"/>
+     </StackPanel>
+    </Button>
+     </UniformGrid>
+    </StackPanel>
+   </ScrollViewer>
+   <ScrollViewer Grid.Row="1" Name="CastPage" Visibility="Collapsed" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+    <Grid VerticalAlignment="Center" Margin="0,6">
+     <Grid.ColumnDefinitions><ColumnDefinition Width="39*"/><ColumnDefinition Width="20"/><ColumnDefinition Width="61*"/></Grid.ColumnDefinitions>
+     <Border CornerRadius="16" Background="#D8F3E7" Padding="24,18">
       <StackPanel VerticalAlignment="Center">
-       <TextBlock Name="SongState" Foreground="#0B7160" FontSize="12"/>
-       <TextBlock Name="Song" Text="Sonos 原音源" FontSize="17" FontWeight="DemiBold" TextTrimming="CharacterEllipsis" Margin="0,2,0,2"/>
-       <TextBlock Name="Artist" Foreground="#516863" FontSize="12.5" TextTrimming="CharacterEllipsis"/>
+       <Border Height="172"><Viewbox Margin="8"><Canvas Width="220" Height="168"><Ellipse Width="134" Height="134" Canvas.Left="43" Canvas.Top="16" Fill="#39FFFFFF"/><Path Data="M82 139 H138 M110 118 V136" Stroke="#11614F" StrokeThickness="6" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round"/><Rectangle Canvas.Left="36" Canvas.Top="33" Width="148" Height="90" RadiusX="10" RadiusY="10" Fill="#11614F"/><Path Data="M63 74 V82 M76 64 V92 M89 54 V102 M102 68 V88 M115 60 V96 M128 49 V107 M141 63 V93 M154 73 V83" Stroke="#96F5C9" StrokeThickness="5" StrokeStartLineCap="Round" StrokeEndLineCap="Round"/></Canvas></Viewbox></Border>
+       <TextBlock FontSize="23" FontWeight="DemiBold" Text="电脑投送" Margin="0,10,0,8"/>
+       <TextBlock Text="开始时会先暂停 Sonos 上的原音源。" Foreground="#43665C" TextWrapping="Wrap"/>
+       <TextBlock Name="Format" Foreground="#15654D" FontWeight="DemiBold" Margin="0,16,0,0"/>
       </StackPanel>
-     </DockPanel>
-     <Grid Name="SeekRow" Margin="0,7,0,0">
+     </Border>
+     <Border Grid.Column="2" Background="White" CornerRadius="16" Padding="28,22">
+      <StackPanel VerticalAlignment="Center">
+   <DockPanel Name="SourceLine" LastChildFill="False">
+    <TextBlock Text="Windows 输出" FontWeight="DemiBold" VerticalAlignment="Center"/>
+    <Button Name="Settings" Content="声音设置 ↗" DockPanel.Dock="Right" Padding="0,5" FontSize="12.5"/>
+   </DockPanel>
+   <ComboBox Name="Sources" Margin="0,5,0,0"/>
+    <TextBlock Name="Hint" Foreground="#526865" TextWrapping="Wrap" FontSize="12.5" Margin="0,3,0,0"/>   <DockPanel Name="FormatLine" LastChildFill="False" Margin="0,12,0,7">
+    <TextBlock Text="传输格式" FontWeight="DemiBold" VerticalAlignment="Center"/>
+    <CheckBox Name="Fast" IsChecked="False" Content="低延迟" DockPanel.Dock="Right" VerticalContentAlignment="Center"
+      FontSize="13" Foreground="#12634E" ToolTip="减少缓冲。听音乐时建议关闭，尤其是 WAV 模式。"/>
+   </DockPanel>
+   <Grid Name="FormatChoices">
+    <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="12"/><ColumnDefinition/></Grid.ColumnDefinitions>
+    <RadioButton Name="Wav" Grid.Column="2" Content="WAV   ·   16 位 PCM"/>
+    <RadioButton Name="Flac" IsChecked="True" Content="FLAC   ·   24 位"/>
+   </Grid>
+   <CheckBox Name="Resume" Content="结束投送后，续播接管前正在播放的内容" IsChecked="True" Foreground="#245C50" FontSize="13" VerticalContentAlignment="Center" Margin="0,12,0,0"/>
+      <DockPanel Margin="0,16,0,14">
+       <Button Name="Firewall" Content="连接授权" Background="#E8F3EF" DockPanel.Dock="Right" Margin="10,0,0,0"/>
+   <TextBlock Name="Info" TextWrapping="Wrap" MinHeight="23" FontSize="13" LineHeight="19" Foreground="#50635D" VerticalAlignment="Center"/>
+      </DockPanel>
+   <DockPanel Name="TransportLine" LastChildFill="True">
+    <Button Name="Test" Content="试听短音" Background="#E2EAE6" Padding="20,0" Height="41" Margin="0,0,12,0" DockPanel.Dock="Left"/>
+    <Button Name="Start" Content="开始投送" Background="#087761" Foreground="White" FontWeight="DemiBold" FontSize="16" Height="41"/>
+   </DockPanel>
+      </StackPanel>
+     </Border>
+    </Grid>
+   </ScrollViewer>
+   <Grid Name="LibraryPage" Visibility="Collapsed" Grid.Row="1">
+    <Grid.ColumnDefinitions><ColumnDefinition Width="36*" MinWidth="350"/><ColumnDefinition Width="18"/><ColumnDefinition Width="64*"/></Grid.ColumnDefinitions>
+    <Border Name="Player" CornerRadius="16" Background="#E1EFE9" Padding="18,16">
+     <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+      <StackPanel VerticalAlignment="Center">
+       <Grid Width="178" Height="178" Margin="0,0,0,18">
+        <Border CornerRadius="12" Background="#163834"/>
+        <Ellipse Width="150" Height="150" Stroke="#2A5551" StrokeThickness="4" Fill="#122B2B"/>
+        <Ellipse Width="126" Height="126" Stroke="#31504C" StrokeThickness="2"/>
+        <Ellipse Width="100" Height="100" Stroke="#375955" StrokeThickness="2"/>
+        <Ellipse Width="64" Height="64" Fill="#7BDEB9"/><Ellipse Width="12" Height="12" Fill="#123733"/>
+        <Image Name="Cover" Stretch="UniformToFill"/>
+       </Grid>
+       <TextBlock TextAlignment="Center" Name="SongState" Foreground="#0B7160" FontSize="12"/>
+       <TextBlock TextAlignment="Center" Name="Song" Text="Sonos 原音源" FontSize="21" FontWeight="DemiBold" TextTrimming="CharacterEllipsis" Margin="0,2,0,2"/>
+       <TextBlock TextAlignment="Center" Name="Artist" Foreground="#516863" FontSize="12.5" TextTrimming="CharacterEllipsis"/>     <Grid Name="SeekRow" Margin="0,7,0,0">
       <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
       <TextBlock Name="Elapsed" FontFamily="Segoe UI" Foreground="#50655F" FontSize="12" VerticalAlignment="Center"/>
       <Slider Name="Seek" Grid.Column="1" VerticalAlignment="Center" Margin="8,0" Minimum="0" Maximum="1" SmallChange="5" LargeChange="10"
        IsSnapToTickEnabled="True" TickFrequency="1" IsMoveToPointEnabled="True" AutomationProperties.Name="Sonos 原音源进度"/>
       <TextBlock Name="Duration" Grid.Column="2" FontFamily="Segoe UI" Foreground="#50655F" FontSize="12" VerticalAlignment="Center"/>
      </Grid>
-     <UniformGrid Name="SongButtons" Rows="1" Columns="4" Margin="0,8,0,0" IsEnabled="False">
+     <UniformGrid Name="SongButtons" Rows="1" Columns="4" Margin="0,18,0,0" IsEnabled="False">
       <Button Name="Prev" Content="上一首" ToolTip="上一首"/>
       <Button Name="Toggle" Content="播放" FontWeight="DemiBold" Background="#117562" Foreground="White"/>
       <Button Name="Next" Content="下一首" ToolTip="下一首"/>
@@ -161,57 +289,33 @@
       <Button Name="Fade" Content="淡入淡出" FontSize="12" Padding="2,6"/>
       <Button Name="Sleep" Content="定时关闭" FontSize="12" Padding="2,6"/>
      </UniformGrid>
-    </StackPanel>
-   </Border>
-   <DockPanel Name="SourceLine" LastChildFill="False">
-    <TextBlock Text="Windows 输出" FontWeight="DemiBold" VerticalAlignment="Center"/>
-    <Button Name="Settings" Content="声音设置 ↗" DockPanel.Dock="Right" Padding="0,5" FontSize="12.5"/>
-   </DockPanel>
-   <ComboBox Name="Sources" Margin="0,5,0,0"/>
-    <TextBlock Name="Hint" Foreground="#526865" TextWrapping="Wrap" FontSize="12.5" Margin="0,3,0,0"/>
-   <Grid Name="PCVolumeRow" Margin="0,8,0,0" IsEnabled="False">
-    <Grid.ColumnDefinitions>
-     <ColumnDefinition Width="94"/><ColumnDefinition Width="38"/><ColumnDefinition Width="32"/>
-     <ColumnDefinition Width="*"/><ColumnDefinition Width="32"/><ColumnDefinition Width="84"/>
-    </Grid.ColumnDefinitions>
-    <TextBlock Text="Windows 音量" FontWeight="DemiBold" VerticalAlignment="Center"/>
-    <TextBlock Grid.Column="1" Name="PCVolumeText" Text="—" FontFamily="Segoe UI" FontSize="17" FontWeight="SemiBold" Foreground="#087761" HorizontalAlignment="Center" VerticalAlignment="Center"/>
-    <Button Grid.Column="2" Name="PCQuieter" Content="−" FontFamily="Segoe UI" FontSize="20" Height="32" Padding="0" Background="#E2EAE6" ToolTip="电脑音量减一"/>
-    <Slider Grid.Column="3" Name="PCVolume" Minimum="0" Maximum="100" IsSnapToTickEnabled="True" TickFrequency="1"
-            SmallChange="1" LargeChange="2" Margin="10,0" VerticalAlignment="Center" ToolTip="调节上方 Windows 输出设备的主音量" AutomationProperties.Name="Windows 音量"/>
-    <Button Grid.Column="4" Name="PCLouder" Content="+" FontFamily="Segoe UI" FontSize="19" Height="32" Padding="0" Background="#E2EAE6" ToolTip="电脑音量加一"/>
-    <Button Grid.Column="5" Name="PCMute" Content="静音" Height="32" Margin="10,0,0,0" Padding="0" Background="#E2EAE6" FontSize="13"/>
-   </Grid>
-   <DockPanel Name="FormatLine" LastChildFill="False" Margin="0,12,0,7">
-    <TextBlock Text="传输格式" FontWeight="DemiBold" VerticalAlignment="Center"/>
-    <CheckBox Name="Fast" IsChecked="False" Content="低延迟" DockPanel.Dock="Right" VerticalContentAlignment="Center"
-      FontSize="13" Foreground="#12634E" ToolTip="减少缓冲。听音乐时建议关闭，尤其是 WAV 模式。"/>
-   </DockPanel>
-   <Grid Name="FormatChoices">
-    <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="12"/><ColumnDefinition/></Grid.ColumnDefinitions>
-    <RadioButton Name="Wav" Content="WAV   ·   16 位 PCM"/>
-    <RadioButton Name="Flac" IsChecked="True" Grid.Column="2" Content="FLAC   ·   24 位"/>
-   </Grid>
-   <CheckBox Name="Resume" Content="结束投送后，续播接管前正在播放的内容" IsChecked="True" Foreground="#245C50" FontSize="13" VerticalContentAlignment="Center" Margin="0,12,0,0"/>
-   <TextBlock Name="Info" TextWrapping="Wrap" MinHeight="23" FontSize="13" LineHeight="19" Foreground="#50635D" Margin="0,9,0,5"/>
-   <DockPanel Name="TransportLine" LastChildFill="True">
-    <Button Name="Test" Content="试听短音" Background="#E2EAE6" Padding="20,0" Height="41" Margin="0,0,12,0" DockPanel.Dock="Left"/>
-    <Button Name="Start" Content="开始投送" Background="#087761" Foreground="White" FontWeight="DemiBold" FontSize="16" Height="41"/>
-   </DockPanel>
-
-    </StackPanel>
-   </ScrollViewer>
-   <Border Grid.Column="1" Background="#FFFFFF" BorderBrush="#DFE7E4" BorderThickness="1,0,0,0" Padding="20,7,20,14">
-    <DockPanel Name="Browser">
+      </StackPanel>
+     </ScrollViewer>
+    </Border>
+    <Border Grid.Column="2" Background="White" Padding="22,8,22,14" CornerRadius="16">
+     <DockPanel Name="Browser">
+      <TextBlock Name="LineHelp" DockPanel.Dock="Top" Margin="0,14,0,8" Text="用音频线接入 Sonos，选中下方输入后点「播放」。" TextWrapping="Wrap" Visibility="Collapsed"/>
      <Border DockPanel.Dock="Top" BorderThickness="0,0,0,1" BorderBrush="#E2EAE6">
-      <StackPanel Orientation="Horizontal" Name="Sections" TextElement.FontSize="15">
+      <Viewbox StretchDirection="DownOnly" HorizontalAlignment="Left"><StackPanel Orientation="Horizontal" Name="Sections" TextElement.FontSize="14">
        <RadioButton Content="播放队列" Tag="Q:0" Name="TabQueue" Style="{StaticResource Nav}" IsChecked="True"/>
        <RadioButton Content="播放列表" Tag="SQ:" Name="TabLists" Style="{StaticResource Nav}"/>
        <RadioButton Content="收藏夹" Tag="FV:2" Name="TabFav" Style="{StaticResource Nav}"/>
+       <RadioButton Content="网易云音乐" Tag="nc:MYMUSIC" Name="TabCloud" Visibility="Collapsed" Style="{StaticResource Nav}"/>
        <RadioButton Content="音乐源" Tag="sources" Name="TabSources" Style="{StaticResource Nav}"/>
        <RadioButton Content="最近播放" Tag="history" Name="TabRecent" Style="{StaticResource Nav}"/>
-      </StackPanel>
+       <RadioButton Content="线路输入" Name="TabLine" Tag="AI:" Visibility="Collapsed"/>
+      </StackPanel></Viewbox>
      </Border>
+     <DockPanel DockPanel.Dock="Top" Name="CloudPanel" Visibility="Collapsed" Margin="0,10,0,0">
+      <Button MaxWidth="124" Name="CloudLink" Content="扫码授权" DockPanel.Dock="Right" Background="#E5F3EB" Padding="11,4"/>
+      <Button MaxWidth="115" Name="CloudHome" Content="我的音乐" DockPanel.Dock="Left" Padding="4,5" Margin="0,0,10,0"/>
+      <Button MaxWidth="101" Name="CloudSaved" Content="音箱收藏" DockPanel.Dock="Left" Padding="4,5" Margin="0,0,10,0"/>
+      <Button MaxWidth="93" Name="CloudExplore" Content="发现" DockPanel.Dock="Left" Padding="4,5" Margin="0,0,12,0"/>
+      <ComboBox Name="CloudKind" Width="104" SelectedIndex="0" MinHeight="27" Padding="6,2" FontSize="13" HorizontalAlignment="Left">
+       <ComboBoxItem Content="搜索单曲" Tag="tracks"/><ComboBoxItem Content="搜索歌单" Tag="playlists"/>
+       <ComboBoxItem Content="搜索专辑" Tag="albums"/><ComboBoxItem Content="搜索歌手" Tag="artists"/>
+      </ComboBox>
+     </DockPanel>
      <DockPanel DockPanel.Dock="Top" Margin="0,14,0,12">
       <Button Name="Back" Content="‹  返回" DockPanel.Dock="Left" Visibility="Collapsed" Padding="0,4,12,4"/>
       <Button Name="Reload" DockPanel.Dock="Right" Content="刷新" Padding="10,5,0,5"/>
@@ -223,6 +327,9 @@
       <TextBlock Name="Heading" Text="播放队列" VerticalAlignment="Center" FontWeight="DemiBold" FontSize="18" TextTrimming="CharacterEllipsis" Margin="0,0,10,0"/>
      </DockPanel>
      <DockPanel DockPanel.Dock="Top" Margin="0,0,0,6">
+      <StackPanel Orientation="Horizontal" DockPanel.Dock="Right" Name="CloudPage" Visibility="Collapsed">
+       <Button Name="PagePrev" Content="上一页" Padding="9,4"/><Button Name="PageNext" Content="下一页" Padding="9,4"/>
+      </StackPanel>
       <Button Name="Clear" Content="清空" DockPanel.Dock="Right" Foreground="#9B4436" FontSize="12.5"/>
       <Button Name="Save" Content="保存队列" DockPanel.Dock="Right" Background="#E6F3EE" FontSize="12.5"/>
       <Button Name="Locate" Content="定位当前" DockPanel.Dock="Right" FontSize="12.5"/>
@@ -236,6 +343,7 @@
        <Button Name="Enqueue" Content="加入队列"/>
        <Button Name="Up" Content="上移"/><Button Name="Down" Content="下移"/>
        <Button Name="Mark" Content="收藏"/>
+       <Button Name="Heart" Content="网易云红心" Visibility="Collapsed"/>
        <Button Name="More" Content="更多  ▾" Background="#ECF3F0"/>
       </WrapPanel>
       <TextBlock Name="Report" TextTrimming="CharacterEllipsis" Margin="0,8,0,0" FontSize="12" Foreground="#536963" MinHeight="18"/>
@@ -264,9 +372,22 @@
        </ListBox.ItemTemplate>
       </ListBox>
       <TextBlock Name="Empty" Text="连接音箱后显示内容" Foreground="#637B75" FontSize="15" TextWrapping="Wrap" TextAlignment="Center" HorizontalAlignment="Center" VerticalAlignment="Center" IsHitTestVisible="False"/>
+      <Border Name="QrBox" Background="White" Visibility="Collapsed">
+       <Viewbox StretchDirection="DownOnly">
+       <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+        <TextBlock Text="网易云音乐扫码授权" FontSize="21" FontWeight="DemiBold" HorizontalAlignment="Center"/>
+        <TextBlock Text="打开手机网易云音乐，使用「扫一扫」" Margin="0,8,0,10" Foreground="#526965" HorizontalAlignment="Center"/>
+        <Image Name="Qr" Width="300" Height="300" Stretch="Uniform" RenderOptions.BitmapScalingMode="NearestNeighbor"/>
+        <TextBlock Name="QrState" Text="正在申请二维码…" HorizontalAlignment="Center" Foreground="#117363" Margin="0,10,0,0"/>
+        <Button Name="CancelQR" Content="取消等待" HorizontalAlignment="Center"/>
+        <TextBlock Text="网易云音乐 × Sonos  ·  netease.sonoschina.com" HorizontalAlignment="Center" Foreground="#60746F" FontSize="12" Margin="0,7,0,0"/>
+       </StackPanel>
+       </Viewbox>
+      </Border>
      </Grid>
     </DockPanel>
    </Border>
+  </Grid>
   </Grid>
  </DockPanel>
 </Window>

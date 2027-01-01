@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Text;
 using System.Net;
@@ -53,7 +53,7 @@ sealed class Speaker {
         return found.OrderBy(x=>x.Name).ToList();
     }
     public static Speaker Probe(IPAddress ip) {
-        if(!Home(ip)) throw new Exception("请填写音箱的局域网 IPv4 地址。");
+        if(!Home(ip)) throw new Exception(Lang.T("请填写音箱的局域网 IPv4 地址。"));
         var s=new Speaker{Address=ip};
         using(var socket=new Socket(AddressFamily.InterNetwork,SocketType.Dgram,ProtocolType.Udp)){
             socket.Connect(ip,1400); s.Local=((IPEndPoint)socket.LocalEndPoint).Address;
@@ -64,7 +64,7 @@ sealed class Speaker {
             var ns=root.Name.Namespace;
             var d=root.Element(ns+"device");
             if(d==null || (string)d.Element(ns+"deviceType")!="urn:schemas-upnp-org:device:ZonePlayer:1")
-                throw new Exception("这个地址没有返回 Sonos 播放器信息。");
+                throw new Exception(Lang.T("这个地址没有返回 Sonos 播放器信息。"));
             s.Name=(string)d.Element(ns+"roomName")??ip.ToString();
             s.Model=(string)d.Element(ns+"modelName");
             s.Uuid=((string)d.Element(ns+"UDN")??"").Replace("uuid:","");
@@ -117,7 +117,7 @@ sealed class Speaker {
             if(ex.Response==null) throw;
             using(var r=ex.Response) {
                 var error=XElement.Load(r.GetResponseStream()).Descendants().FirstOrDefault(x=>x.Name.LocalName=="errorCode");
-                throw new Exception("Sonos "+action+" 失败 · "+(error==null?ex.Message:error.Value));
+                throw new Exception("Sonos "+action+Lang.T(" 失败 · ")+(error==null?ex.Message:error.Value));
             }
         }
     }
@@ -160,8 +160,8 @@ sealed class NativeTrack {
                 }
             }catch(System.Xml.XmlException) { /* Transport controls still work without track labels. */ }
         }
-        if(string.IsNullOrWhiteSpace(t.Title))t.Title=t.State=="NO_MEDIA_PRESENT"?"未选择音源":
-            (t.Track!=null && t.Track!="0"?"Sonos  ·  第 "+t.Track+" 首":"Sonos 原音源");
+        if(string.IsNullOrWhiteSpace(t.Title))t.Title=t.State=="NO_MEDIA_PRESENT"?Lang.T("未选择音源"):
+            (t.Track!=null && t.Track!="0"?Lang.T("Sonos  ·  第 ")+t.Track+Lang.T(" 首"):Lang.T("Sonos 原音源"));
         return t;
     }
 }
@@ -179,13 +179,13 @@ sealed class Previous {
         var media=speaker.Call("GetMediaInfo");
         uri=(string)media.Element("CurrentURI")??""; meta=(string)media.Element("CurrentURIMetaData")??"";
         if(uri.StartsWith("x-rincon:", StringComparison.OrdinalIgnoreCase))
-            throw new Exception("请选择分组的主音箱，或先在 Sonos 中取消分组。");
+            throw new Exception(Lang.T("请选择分组的主音箱，或先在 Sonos 中取消分组。"));
         Track=NativeTrack.Read(target);
     }
 
     public void TakeOver(string url){
         if(!switched) {
-            if(Track.State=="TRANSITIONING")throw new Exception("音箱正在切歌，请稍后重试。");
+            if(Track.State=="TRANSITIONING")throw new Exception(Lang.T("音箱正在切歌，请稍后重试。"));
             WasPlaying=Track.State=="PLAYING" && !uri.Contains("/playbridge/");
             if(WasPlaying){
                 StoppedInstead=!Track.Can("Pause") && Track.Can("Stop");
@@ -196,10 +196,10 @@ sealed class Previous {
                     Thread.Sleep(100);confirmed=speaker.State;
                 }
                 if(confirmed!="PAUSED_PLAYBACK" && confirmed!="STOPPED")
-                    throw new Exception("音箱没有确认暂停，未切换音源。");
+                    throw new Exception(Lang.T("音箱没有确认暂停，未切换音源。"));
                 if(confirmed=="PAUSED_PLAYBACK")Track=NativeTrack.Read(speaker);
             }
-            if(speaker.Uri!=uri)throw new Exception("音源刚刚改变，已取消接管。");
+            if(speaker.Uri!=uri)throw new Exception(Lang.T("音源刚刚改变，已取消接管。"));
         }
         speaker.Set(url,"");
         switched=true;
@@ -212,18 +212,18 @@ sealed class Previous {
         if(current!=owned) {
             if(!switched && interrupted && current==uri) {
                 speaker.Play();
-                return "已恢复原播放。";
+                return Lang.T("已恢复原播放。");
             }
-            return "音源已切换，保留当前播放。";
+            return Lang.T("音源已切换，保留当前播放。");
         }
         if(speaker.State!="STOPPED") {
             try { speaker.Call("Stop"); }
             catch(WebException ex) {
                 if(ex.Status!=WebExceptionStatus.Timeout)throw;
-                if(speaker.Uri!=owned)return "音源已切换，保留当前播放。";
+                if(speaker.Uri!=owned)return Lang.T("音源已切换，保留当前播放。");
             }
         }
-        if(uri=="" || uri.Contains("/playbridge/"))return "已停止投送。";
+        if(uri=="" || uri.Contains("/playbridge/"))return Lang.T("已停止投送。");
         speaker.Set(uri,meta);
         bool queue=uri.StartsWith("x-rincon-queue:",StringComparison.OrdinalIgnoreCase);
         if(queue && !string.IsNullOrEmpty(Track.Track) && Track.Track!="0")
@@ -234,8 +234,8 @@ sealed class Previous {
             catch(Exception) {seekFailed=true;}
         }
         if(WasPlaying && resume)speaker.Play();
-        if(seekFailed)return "已恢复音源，未能定位到原进度。";
-        return WasPlaying && resume?"已恢复原播放。":"已切回原音源，未自动播放。";
+        if(seekFailed)return Lang.T("已恢复音源，未能定位到原进度。");
+        return WasPlaying && resume?Lang.T("已恢复原播放。"):Lang.T("已切回原音源，未自动播放。");
     }
 }
 }

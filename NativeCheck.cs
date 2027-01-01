@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Net;
 using System.Reflection;
 using System.Threading.Tasks;
@@ -37,11 +37,22 @@ class NativeCheck {
                 var rows=(ListBox)w.FindName("Rows");
                 Require(rows.Items.Count==10,"queue load");
                 var root=(FrameworkElement)w.Content;
-                root.Measure(new Size(1120,770));root.Arrange(new Rect(0,0,1120,770));root.UpdateLayout();
-                var bmp=new System.Windows.Media.Imaging.RenderTargetBitmap(1120,770,96,96,System.Windows.Media.PixelFormats.Pbgra32);
-                bmp.Render(root);var png=new System.Windows.Media.Imaging.PngBitmapEncoder();
-                png.Frames.Add(System.Windows.Media.Imaging.BitmapFrame.Create(bmp));
-                using(var file=System.IO.File.Create("demo.png"))png.Save(file);
+                Action<string,int,int> snapshot=(name,width,height)=>{
+                    root.Measure(new Size(width,height));root.Arrange(new Rect(0,0,width,height));root.UpdateLayout();
+                    var bmp=new System.Windows.Media.Imaging.RenderTargetBitmap(width,height,96,96,System.Windows.Media.PixelFormats.Pbgra32);
+                    bmp.Render(root);var png=new System.Windows.Media.Imaging.PngBitmapEncoder();
+                    png.Frames.Add(System.Windows.Media.Imaging.BitmapFrame.Create(bmp));
+                    using(var file=System.IO.File.Create(name+".png"))png.Save(file);
+                };
+                Require(((ScrollViewer)w.FindName("Chooser")).Visibility==Visibility.Visible,"home");
+                snapshot("home",1120,740);
+                foreach(string key in new[]{"Cast","Cloud","Line","Sonos"}){
+                    click("Choose"+key);await Task.Delay(360);
+                    Require(((FrameworkElement)w.FindName(key=="Cast"?"CastPage":"LibraryPage")).Visibility==Visibility.Visible,"page");
+                    snapshot(key,1120,740);snapshot(key+"Small",955,540);
+                    if(key!="Sonos")click("Home");
+                }
+                Require(writes==0 && rows.Items.Count==10,"mode switch");
                 ((RadioButton)w.FindName("TabLists")).IsChecked=true;await Task.Delay(300);
                 Require(rows.Items.Count==2,"playlists");click("Open");await Task.Delay(300);Require(rows.Items.Count==4,"playlist tracks");
                 ((RadioButton)w.FindName("TabFav")).IsChecked=true;await Task.Delay(300);

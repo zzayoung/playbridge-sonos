@@ -11,3 +11,17 @@ bin/
 obj/
 *.txt
 /*.png
+.gradle/
+build/
+local.properties
+*.apk
+*.aab
+*.jks
+*.keystore
+*.p12
+*.dpapi
+apple/generated/
+apple/out/
+*.xcodeproj/
+.DS_Store
+!docs/llms.txt

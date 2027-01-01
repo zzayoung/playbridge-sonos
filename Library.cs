@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Xml.Linq;
@@ -13,6 +13,9 @@ sealed class Entry {
     public string Length {get;set;}
     public string Number {get{return Index>0?Index.ToString("00"):"";}}
     public bool Folder,Shortcut;
+    public string OnlineId,Term;
+    public int Offset,Total;
+    public bool? Liked;
     public bool Current {get;set;}
     public bool Direct {get{return Url.StartsWith("x-rincon-stream:") || Url.StartsWith("x-sonos-htastream:") ||
         Url.StartsWith("x-rincon-mp3radio:") || Url.StartsWith("x-sonosapi-") || Kind.EndsWith("audioBroadcast");}}
@@ -30,7 +33,7 @@ sealed class Library {
         dc="http://purl.org/dc/elements/1.1/", upnp="urn:schemas-upnp-org:metadata-1-0/upnp/",
         r="urn:schemas-rinconnetworks-com:metadata-1-0/";
     public Library(Speaker speaker){room=speaker;}
-    static XElement Didl(XElement obj){
+    internal static XElement Didl(XElement obj){
         return new XElement(didl+"DIDL-Lite",new XAttribute(XNamespace.Xmlns+"dc",dc),new XAttribute(XNamespace.Xmlns+"upnp",upnp),
             new XAttribute(XNamespace.Xmlns+"r",r),obj);
     }
@@ -39,17 +42,17 @@ sealed class Library {
             "StartingIndex",offset.ToString(),"RequestedCount",count.ToString(),"SortCriteria","");
     }
     static readonly Dictionary<string,string> categories=new Dictionary<string,string>{
-        {"A:ARTIST","参与表演者"},{"A:ALBUMARTIST","艺术家"},{"A:ALBUM","专辑"},{"A:GENRE","流派"},
-        {"A:COMPOSER","作曲家"},{"A:TRACKS","全部歌曲"},{"A:PLAYLISTS","导入的播放列表"},
-        {"R:0/0","电台"},{"R:0/1","广播节目"}
+        {"A:ARTIST",Lang.T("参与表演者")},{"A:ALBUMARTIST",Lang.T("艺术家")},{"A:ALBUM",Lang.T("专辑")},{"A:GENRE",Lang.T("流派")},
+        {"A:COMPOSER",Lang.T("作曲家")},{"A:TRACKS",Lang.T("全部歌曲")},{"A:PLAYLISTS",Lang.T("导入的播放列表")},
+        {"R:0/0",Lang.T("电台")},{"R:0/1",Lang.T("广播节目")}
     };
     public List<Entry> Read(string id) {
         if(id=="sources")return new List<Entry>{
-            new Entry{Id="A:",Title="音乐库",Subtitle="艺术家、专辑、歌曲与导入的歌单",Folder=true,Length="浏览"},
-            new Entry{Id="S:",Title="共享文件夹",Subtitle="已添加到 Sonos 的音乐目录",Folder=true,Length="浏览"},
-            new Entry{Id="R:0",Title="网络电台",Subtitle="Sonos 中保存的电台和节目",Folder=true,Length="浏览"},
-            new Entry{Id="AI:",Title="线路输入",Subtitle="音箱的音频输入接口",Folder=true,Length="浏览"},
-            new Entry{Id="web",Title="在线音乐服务",Subtitle="在 Sonos 网页播放器中查找更多内容",Shortcut=true,Length="打开 ↗"}
+            new Entry{Id="A:",Title=Lang.T("音乐库"),Subtitle=Lang.T("艺术家、专辑、歌曲与导入的歌单"),Folder=true,Length=Lang.T("浏览")},
+            new Entry{Id="S:",Title=Lang.T("共享文件夹"),Subtitle=Lang.T("已添加到 Sonos 的音乐目录"),Folder=true,Length=Lang.T("浏览")},
+            new Entry{Id="R:0",Title=Lang.T("网络电台"),Subtitle=Lang.T("Sonos 中保存的电台和节目"),Folder=true,Length=Lang.T("浏览")},
+            new Entry{Id="AI:",Title=Lang.T("线路输入"),Subtitle=Lang.T("音箱的音频输入接口"),Folder=true,Length=Lang.T("浏览")},
+            new Entry{Id="web",Title=Lang.T("在线音乐服务"),Subtitle=Lang.T("在 Sonos 网页播放器中查找更多内容"),Shortcut=true,Length=Lang.T("打开 ↗")}
         };
         var rows=new List<Entry>();
         int offset=0;
@@ -61,7 +64,7 @@ sealed class Library {
             foreach(var e in xml.Elements()){
                 var res=e.Element(didl+"res");
                 var t=new Entry{Index=rows.Count+1,Id=(string)e.Attribute("id"),Parent=id,Update=(string)page.Element("UpdateID"),
-                    Title=(string)e.Element(dc+"title")??"未命名",Art=(string)e.Element(upnp+"albumArtURI"),
+                    Title=(string)e.Element(dc+"title")??Lang.T("未命名"),Art=(string)e.Element(upnp+"albumArtURI"),
                     Folder=e.Name.LocalName=="container",Kind=(string)e.Element(upnp+"class")??"",
                     Url=(string)res??"",Protocol=res==null?"":(string)res.Attribute("protocolInfo")??"",
                     Meta=(string)e.Element(r+"resMD")??"",Type=(string)e.Element(r+"type")??""};
@@ -78,16 +81,16 @@ sealed class Library {
                     } catch(System.Xml.XmlException){}
                 }
                 if(t.Favorite){
-                    string type=t.Shortcut?"服务目录":t.Kind.EndsWith("playlistContainer")?"歌单":t.Kind.EndsWith("musicArtist")?"艺术家":
-                        t.Kind.EndsWith("musicAlbum")?"专辑":t.Direct?"音源":"歌曲";
+                    string type=t.Shortcut?Lang.T("服务目录"):t.Kind.EndsWith("playlistContainer")?Lang.T("歌单"):t.Kind.EndsWith("musicArtist")?Lang.T("艺术家"):
+                        t.Kind.EndsWith("musicAlbum")?Lang.T("专辑"):t.Direct?Lang.T("音源"):Lang.T("歌曲");
                     t.Subtitle=string.IsNullOrEmpty(description)?type:type+"  ·  "+description;
-                }else if(t.List)t.Subtitle="Sonos 播放列表";
-                else if(t.Subtitle=="")t.Subtitle=t.Folder?"音乐库":id=="AI:"?"线路输入":"Sonos";
+                }else if(t.List)t.Subtitle=Lang.T("Sonos 播放列表");
+                else if(t.Subtitle=="")t.Subtitle=t.Folder?Lang.T("音乐库"):id=="AI:"?Lang.T("线路输入"):"Sonos";
                 TimeSpan length;
                 if(res!=null && TimeSpan.TryParse((string)res.Attribute("duration"),out length) && length.TotalSeconds>0)
                     t.Length=NativeTrack.Clock((int)length.TotalSeconds);
-                else t.Length=t.Shortcut?"目录 ↗":t.Folder?"浏览  ›":t.Direct?"直接播放":"";
-                if(string.IsNullOrWhiteSpace(t.Title))t.Title="未命名歌曲";
+                else t.Length=t.Shortcut?Lang.T("目录 ↗"):t.Folder?Lang.T("浏览  ›"):t.Direct?Lang.T("直接播放"):"";
+                if(string.IsNullOrWhiteSpace(t.Title))t.Title=Lang.T("未命名歌曲");
                 // A queue row has a transient Q:0/N ID. Use the service's track ID
                 // when copying it, otherwise Sonos saves an empty title.
                 if(t.Meta=="" && t.Url.StartsWith("x-sonos-http:")) {
@@ -126,7 +129,7 @@ sealed class Library {
     public int Enqueue(Entry entry,bool next){
         var response=room.Call("AddURIToQueue","EnqueuedURI",entry.Url,"EnqueuedURIMetaData",entry.Meta,
             "DesiredFirstTrackNumberEnqueued","0","EnqueueAsNext",next?"1":"0");
-        if((int)response.Element("NumTracksAdded")<1)throw new Exception("音箱未能添加歌曲，请检查对应音乐服务。");
+        if((int)response.Element("NumTracksAdded")<1)throw new Exception(Lang.T("音箱未能添加歌曲，请检查对应音乐服务。"));
         return (int)response.Element("FirstTrackNumberEnqueued");
     }
     public void Play(Entry entry,bool replace) {
@@ -170,7 +173,7 @@ sealed class Library {
         var obj=new XElement(didl+"item",new XAttribute("id",row.Id),new XAttribute("parentID",row.Parent),new XAttribute("restricted","true"),
             new XElement(dc+"title",name),new XElement(didl+"res",new XAttribute("protocolInfo",row.Protocol),row.Url),
             new XElement(upnp+"class",row.Kind),new XElement(r+"type","instantPlay"),
-            new XElement(r+"description",row.List?"Sonos 播放列表":row.Subtitle),new XElement(r+"resMD",row.Meta));
+            new XElement(r+"description",row.List?Lang.T("Sonos 播放列表"):row.Subtitle),new XElement(r+"resMD",row.Meta));
         if(!string.IsNullOrEmpty(row.Art))obj.Add(new XElement(upnp+"albumArtURI",row.Art));
         return (string)room.Send("ContentDirectory","CreateObject","ContainerID","FV:2","Elements",Didl(obj).ToString(SaveOptions.DisableFormatting)).Element("ObjectID");
     }

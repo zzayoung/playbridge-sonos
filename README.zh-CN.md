@@ -1,16 +1,29 @@
-# PlayBridge · Windows 电脑无线投送到 Sonos
+# PlayBridge · 像用蓝牙音箱一样，用 Sonos 听歌
 
-PlayBridge 是一个中文 Windows 桌面播放器。在同一家庭局域网内，既能将电脑声音通过 Wi-Fi 送到 Sonos 音箱，也能直接管理音箱上的队列、播放列表和收藏夹。已在 Windows 11 x64 与 Sonos Play:5 上验证核心功能。
+在常用的音乐应用里选歌，用 PlayBridge 选房间。音频经由家里的 Wi-Fi 或有线局域网传给 Sonos，无需蓝牙配对。音箱会缓冲音频，适合听歌。游戏和视频可能出现声画不同步。
 
-[下载 Windows x64 单文件版](https://github.com/zzayoung/playbridge-sonos/releases/latest/download/PlayBridge.exe) · [版本与校验值](https://github.com/zzayoung/playbridge-sonos/releases/latest) · [项目主页](https://zzayoung.github.io/playbridge-sonos/) · [English](README.md)
+[中文主页](https://zzayoung.github.io/playbridge-sonos/) · [下载与校验值](https://github.com/zzayoung/playbridge-sonos/releases/tag/v1.1.0) · [English](README.md)
 
-![PlayBridge 窗口。左侧为音箱与电脑投送，右侧为模拟曲目和播放队列](docs/player.png)
+![PlayBridge 的 Windows 选择页，包含电脑投送、Sonos、网易云音乐和线路输入](docs/modes.png)
 
-## 从哪里开始
+## 1.1.0 平台支持
+
+| 设备 | 下载和构建 | 验证范围 |
+| --- | --- | --- |
+| Windows x64 | [单文件 EXE](https://github.com/zzayoung/playbridge-sonos/releases/download/v1.1.0/PlayBridge.exe) | WASAPI 回环、FLAC 24 位、WAV 16 位。既有版本在 Play:5 试听，新版控制和接管通过模拟音箱测试 |
+| Android 10+ | [签名 APK 预览版](https://github.com/zzayoung/playbridge-sonos/releases/download/v1.1.0/PlayBridge-Android.apk) | 只采集允许共享的应用音频。模拟器读取实际 Play:5 状态，并向模拟音箱发送 48 kHz 双声道 FLAC 和 WAV，均为 16 位。未在手机实播 |
+| macOS 13+ | [Intel 和 Apple 芯片通用预览版](https://github.com/zzayoung/playbridge-sonos/releases/download/v1.1.0/PlayBridge-macOS.zip) | ScreenCaptureKit。已构建，临时签名，未获 Apple 公证。系统可能阻止打开，支持从源码构建 |
+| iOS 16+ | [Xcode 模拟器包](https://github.com/zzayoung/playbridge-sonos/releases/download/v1.1.0/PlayBridge-iOS-Simulator.zip) | ReplayKit 广播扩展。真机目标已无签名编译，模拟器已启动，真机安装需自己签名。无 App Store 或 TestFlight 发行版 |
+
+Android、macOS、iOS 使用共享的本地控制界面，支持房间、Sonos 音量、播放、队列、歌单、收藏、分组和线路输入。移动端和 Mac 的设备音量仍用系统按钮。高级跨库搜索、Windows 输出选择、托盘、试听、低延迟档和实验性网易云扫码仅在 Windows 桌面端提供。其余端可筛选当前列表和读取音箱已保存的网易云收藏。第三方音乐应用可能禁止捕获。Apple 两端和 Android 真机的入耳延迟、音质与完整控制功能仍需验证。
+
+九种界面语言包括简体中文、繁体中文、英语、日语、韩语、德语、法语、西班牙语和巴西葡萄牙语。自动跟随系统，Windows 顶栏或其他端首页可手动选择。Windows 投送中请先停止再切换语言。部分次要提示由本地模型辅助翻译，尚未全部经过母语者校对。
+
+## Windows 从哪里开始
 
 1. 将电脑和音箱接入同一个可信局域网。电脑可接网线，音箱可连 Wi-Fi。双击 **PlayBridge.exe**，选择房间。自动发现失败时可输入音箱的局域网 IPv4 地址。
-2. 直接控制 Sonos 时，无需投送。点播放、暂停、上下一首、停止，或拖动支持定位的歌曲进度条。支持随机、列表循环、单曲循环、淡入淡出和定时关闭。已分组时选主音箱控制播放。
-3. 要投送电脑声音，点 **连接授权**，核对音箱后确认 Windows 管理员提示。选择播放器正在使用的 **Windows 输出**。建议先用 **FLAC · 24 位**，关闭 **低延迟**。点 **开始投送**，等显示「正在投送」后再播放音乐。
+2. 直接控制 Sonos 时，无需投送。选择 **Sonos 播放**，点播放、暂停、上下一首、停止，或拖动支持定位的歌曲进度条。支持随机、列表循环、单曲循环、淡入淡出和定时关闭。已分组时选主音箱控制播放。
+3. 要投送电脑声音，选择 **电脑投送**，点 **连接授权**，核对音箱后确认 Windows 管理员提示。选择播放器正在使用的 **Windows 输出**。建议先用 **FLAC · 24 位**，关闭 **低延迟**。点 **开始投送**，等显示「正在投送」后再播放音乐。
 4. 点右上角 **×** 或 **收至托盘**，程序会留在 Windows 通知区域继续运行。单击图标或再次运行 EXE 恢复窗口。右键可控制播放、停止投送或退出。如未看到图标，展开任务栏隐藏的图标。
 5. **停止投送** 或 **退出** 会尝试切回原音源。开始时会先暂停 Sonos 正在播放的内容并记住位置。默认只续播先前正在播放的内容，可取消勾选。手机主动换源后优先保留新选择。直播可能只能停止，恢复时会回到直播现场。
 
@@ -43,3 +56,11 @@ WASAPI 共享模式回环采集 44.1 或 48 kHz 立体声。FLAC 使用 24 位�
 需要 Windows x64 和 .NET Framework 4.8。源码目录运行 `.\Build.ps1` 生成单文件程序。安装 Python 3.9 或更高版本后可运行 `.\Test.ps1` 测试本机模拟音箱。编译无需 NuGet。
 
 本项目采用 [MIT 许可证](LICENSE)，由社区独立开发，与 Sonos 官方无隶属关系。
+
+## 网易云与个人数据
+
+网易云音乐入口先显示 Sonos 收藏夹中可识别的网易云条目。Windows 点击扫码后会向音箱列出的网易云 Sonos 服务请求二维码。扫码不等于授权，只有个人歌单读取验证通过后才会保存授权。个人目录、在线搜索和红心操作尚未完成实机闭环，不保证可用。不要将二维码或授权文件发送给他人。
+
+语言、最近房间与可能存在的加密授权保存在 Windows 当前用户的 %LOCALAPPDATA%\PlayBridge。授权使用 Windows DPAPI。退出授权可清除本机凭据。其他端在应用本地保存房间和语言，iOS 广播扩展使用 App Group 共享选定音箱和投送状态。卸载时也可清除这些数据。
+
+[Android 与 Apple 构建、权限和验证指南](BUILD.md)

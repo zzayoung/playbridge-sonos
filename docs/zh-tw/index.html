@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PlayBridge 讓電腦和手機透過 Wi-Fi 投放聲音到 Sonos</title>
+<meta name="description" content="電腦或手機上的音樂繼續在原來的應用裡播放。開啟 PlayBridge，選中房間，聲音就能透過家裡的 Wi-Fi 送到 Sonos。">
+<link rel="canonical" href="https://zzayoung.github.io/playbridge-sonos/zh-tw/">
+<link rel="alternate" hreflang="zh-CN" href="https://zzayoung.github.io/playbridge-sonos/">
+<link rel="alternate" hreflang="zh-TW" href="https://zzayoung.github.io/playbridge-sonos/zh-tw/">
+<link rel="alternate" hreflang="en" href="https://zzayoung.github.io/playbridge-sonos/en/">
+<link rel="alternate" hreflang="ja" href="https://zzayoung.github.io/playbridge-sonos/ja/">
+<link rel="alternate" hreflang="ko" href="https://zzayoung.github.io/playbridge-sonos/ko/">
+<link rel="alternate" hreflang="de" href="https://zzayoung.github.io/playbridge-sonos/de/">
+<link rel="alternate" hreflang="fr" href="https://zzayoung.github.io/playbridge-sonos/fr/">
+<link rel="alternate" hreflang="es" href="https://zzayoung.github.io/playbridge-sonos/es/">
+<link rel="alternate" hreflang="pt-BR" href="https://zzayoung.github.io/playbridge-sonos/pt-br/">
+<link rel="alternate" hreflang="x-default" href="https://zzayoung.github.io/playbridge-sonos/en/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PlayBridge">
+<meta property="og:url" content="https://zzayoung.github.io/playbridge-sonos/zh-tw/">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:title" content="PlayBridge 讓電腦和手機透過 Wi-Fi 投放聲音到 Sonos">
+<meta property="og:description" content="電腦或手機上的音樂繼續在原來的應用裡播放。開啟 PlayBridge，選中房間，聲音就能透過家裡的 Wi-Fi 送到 Sonos。">
+<meta property="og:image" content="https://zzayoung.github.io/playbridge-sonos/listening.jpg">
+<meta property="og:image:width" content="1536"><meta property="og:image:height" content="1024">
+<meta property="og:image:alt" content="喇叭、唱片和膝上型電腦的客廳示意圖">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#103b33">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="stylesheet" href="../site.css">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="sitemap" type="application/xml" href="https://zzayoung.github.io/playbridge-sonos/sitemap.xml">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareApplication","@id":"https://zzayoung.github.io/playbridge-sonos/#playbridge","name":"PlayBridge","operatingSystem":["Windows x64","Android 10+","macOS 13+","iOS 16+ (Simulator)"],"softwareVersion":"1.1.0","applicationCategory":"MultimediaApplication","url":"https://zzayoung.github.io/playbridge-sonos/zh-tw/","description":"電腦或手機上的音樂繼續在原來的應用裡播放。開啟 PlayBridge，選中房間，聲音就能透過家裡的 Wi-Fi 送到 Sonos。","inLanguage":["zh-CN","zh-TW","en","ja","ko","de","fr","es","pt-BR"],"license":"https://github.com/zzayoung/playbridge-sonos/blob/main/LICENSE","image":"https://zzayoung.github.io/playbridge-sonos/listening.jpg","screenshot":"https://zzayoung.github.io/playbridge-sonos/zh-tw/modes.png","downloadUrl":"https://github.com/zzayoung/playbridge-sonos/releases/tag/v1.1.0","author":{"@type":"Person","name":"zzayoung","url":"https://github.com/zzayoung"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@type":"FAQPage","@id":"https://zzayoung.github.io/playbridge-sonos/zh-tw/#faq","inLanguage":"zh-TW","mainEntity":[{"@type":"Question","name":"舊款 Sonos 能當藍芽喇叭用嗎？","acceptedAnswer":{"@type":"Answer","text":"PlayBridge 透過區域網傳送音訊。Play:5 無需增加藍芽模組，也不用把它設成 Windows 預設音訊裝置。其他型號的相容性取決於韌體和格式。"}},{"@type":"Question","name":"FLAC 和 WAV 應該選哪個？","acceptedAnswer":{"@type":"Answer","text":"Windows 優先選 24 位 FLAC。WAV 使用 16 位 PCM。斷續時關閉低延遲模式，並檢查 Wi-Fi。傳送速率顯示本次音訊流量。"}},{"@type":"Question","name":"播放歌單時需要開著電腦嗎？","acceptedAnswer":{"@type":"Answer","text":"Sonos 自己播放的佇列、歌單和收藏由喇叭處理。投放電腦聲音時 PlayBridge 需要保持執行。"}},{"@type":"Question","name":"網易雲可以直接登入嗎？","acceptedAnswer":{"@type":"Answer","text":"可讀取喇叭已儲存的網易雲收藏。Windows 掃碼授權仍在測試，個人歌單和線上搜尋尚未透過實機驗證。"}}]},{"@type":"SoftwareSourceCode","codeRepository":"https://github.com/zzayoung/playbridge-sonos","name":"PlayBridge","programmingLanguage":["C#","Java","Swift","JavaScript"],"license":"https://github.com/zzayoung/playbridge-sonos/blob/main/LICENSE","targetProduct":{"@id":"https://zzayoung.github.io/playbridge-sonos/#playbridge"}}]}</script>
+</head>
+<body>
+<header><a class="brand" href="https://zzayoung.github.io/playbridge-sonos/zh-tw/"><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M3 14v8m6-14v20M15 3v30m6-21v12m6-17v22m6-15v8" stroke="currentColor" fill="none" stroke-width="3.5" stroke-linecap="round"/></svg> PlayBridge</a><nav><a href="#downloads">選擇你的裝置</a><a href="https://github.com/zzayoung/playbridge-sonos">GitHub ↗</a><details><summary>繁體中文</summary><div><a href=".././" lang="zh-CN" hreflang="zh-CN">简体中文</a><a href="../en/" lang="en" hreflang="en">English</a><a href="../ja/" lang="ja" hreflang="ja">日本語</a><a href="../ko/" lang="ko" hreflang="ko">한국어</a><a href="../de/" lang="de" hreflang="de">Deutsch</a><a href="../fr/" lang="fr" hreflang="fr">Français</a><a href="../es/" lang="es" hreflang="es">Español</a><a href="../pt-br/" lang="pt-BR" hreflang="pt-BR">Português (BR)</a></div></details></nav></header>
+<main>
+<section class="hero">
+<div><span class="tag">PlayBridge 1.1 &nbsp; / &nbsp; Wi-Fi · Sonos</span>
+<h1>像用藍芽喇叭一樣， <em>用 Sonos 聽歌。</em></h1>
+<p>電腦或手機上的音樂繼續在原來的應用裡播放。開啟 PlayBridge，選中房間，聲音就能透過家裡的 Wi-Fi 送到 Sonos。</p>
+<div class="buttons"><a href="https://github.com/zzayoung/playbridge-sonos/releases/download/v1.1.0/PlayBridge.exe">下載 Windows 版 &nbsp; ↓</a><a href="#downloads">其他平臺 ↓</a></div>
+<small>無需藍芽配對。喇叭有緩衝，適合聽歌，影片和遊戲可能不同步。</small></div>
+<img src="../listening.jpg" width="1536" height="1024" fetchpriority="high" alt="喇叭、唱片和膝上型電腦的客廳示意圖">
+</section>
+<section class="section" id="downloads"><h2>選擇你的裝置</h2><p>免費開源，支援 9 種介面語言。使用同一區域網，首次投放按系統提示授權。</p>
+<div class="downloads"><article><h3>Windows</h3><span>x64 · .NET Framework 4.8</span><p>已在 Play:5 上試聽。WASAPI 採集系統聲音，托盤後臺執行。</p><a href="https://github.com/zzayoung/playbridge-sonos/releases/download/v1.1.0/PlayBridge.exe" aria-label="下載 Windows">下載</a></article><article><h3>Android</h3><span>10+ · APK</span><p>僅支援允許採集的應用。已在模擬器測試，兩種格式都收到了音訊流，手機實播待驗證。</p><a href="https://github.com/zzayoung/playbridge-sonos/releases/download/v1.1.0/PlayBridge-Android.apk" aria-label="下載 Android">下載</a></article><article><h3>macOS</h3><span>13+ · Intel + Apple Silicon</span><p>透過 ScreenCaptureKit 採集。通用版已編譯，採用臨時簽名，未經 Apple 公證。</p><a href="https://github.com/zzayoung/playbridge-sonos/releases/download/v1.1.0/PlayBridge-macOS.zip" aria-label="下載 macOS">下載</a></article><article><h3>iOS</h3><span>16+ · Xcode</span><p>包含 ReplayKit 廣播擴充套件。提供模擬器包，真機需在 Xcode 配置簽名和 App Group。</p><a href="https://github.com/zzayoung/playbridge-sonos/releases/download/v1.1.0/PlayBridge-iOS-Simulator.zip" aria-label="模擬器版 iOS">模擬器版</a></article></div><small>Android、macOS 和 iOS 為預覽版。iOS 下載僅供模擬器使用。 <a href="https://github.com/zzayoung/playbridge-sonos/releases/tag/v1.1.0">版本與校驗值 ↗</a></small></section>
+<section class="section demo" id="setup"><div class="pair"><img src="modes.png" loading="lazy" width="1120" height="740" alt="PlayBridge · Windows · 三步，聽到電腦的聲音"><img src="../android.png" loading="lazy" width="720" height="1280" alt="PlayBridge · Android"></div>
+<div><h2>三步，聽到電腦的聲音</h2><ol><li>讓裝置和喇叭加入同一區域網。搜不到喇叭時可輸入它的 IP。</li><li>選「電腦投放」，選擇音樂應用正在用的 Windows 輸出。</li><li>先用 FLAC 常規檔。點選「開始投放」，聽完點「停止投放」返回原音源。</li></ol><small>演示截圖使用虛構曲目。</small></div></section>
+<section class="section faq" id="faq"><div><h2>常見問題</h2><a href="player.png"><img src="player.png" width="1120" height="740" loading="lazy" alt="PlayBridge · Sonos · 演示截圖使用虛構曲目。"></a></div><div><section><h3>舊款 Sonos 能當藍芽喇叭用嗎？</h3><p>PlayBridge 透過區域網傳送音訊。Play:5 無需增加藍芽模組，也不用把它設成 Windows 預設音訊裝置。其他型號的相容性取決於韌體和格式。</p></section><section><h3>FLAC 和 WAV 應該選哪個？</h3><p>Windows 優先選 24 位 FLAC。WAV 使用 16 位 PCM。斷續時關閉低延遲模式，並檢查 Wi-Fi。傳送速率顯示本次音訊流量。</p></section><section><h3>播放歌單時需要開著電腦嗎？</h3><p>Sonos 自己播放的佇列、歌單和收藏由喇叭處理。投放電腦聲音時 PlayBridge 需要保持執行。</p></section><section><h3>網易雲可以直接登入嗎？</h3><p>可讀取喇叭已儲存的網易雲收藏。Windows 掃碼授權仍在測試，個人歌單和線上搜尋尚未透過實機驗證。</p></section></div></section>
+</main>
+<footer><p>只在可信區域網使用。音訊透過明文 HTTP 傳送。PlayBridge 是獨立開源專案，與 Sonos 無隸屬關係。</p><div><a href="https://github.com/zzayoung/playbridge-sonos">原始碼</a><a href="https://github.com/zzayoung/playbridge-sonos/releases/tag/v1.1.0">版本與校驗值</a><a href="https://github.com/zzayoung/playbridge-sonos/blob/main/LICENSE">MIT</a></div></footer>
+</body>
+</html>

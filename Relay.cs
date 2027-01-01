@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Net;
 using System.Net.Sockets;
 using System.IO;
@@ -24,6 +24,7 @@ sealed class Relay : IDisposable {
     readonly string path;
     readonly Stopwatch clock=Stopwatch.StartNew();
     public readonly string Url;
+    public long BytesWritten;
     public volatile int Sent,Dropped,Connections,LastWrite,FirstWrite=-1;
     public volatile float Peak;
     public volatile string Error;
@@ -77,7 +78,7 @@ sealed class Relay : IDisposable {
             audio.Start();
             var wait=Stopwatch.StartNew();
             while(!clockReady && Error==null && wait.ElapsedMilliseconds<1800) Thread.Sleep(10);
-            if(!clockReady)throw new Exception(Error??"此输出设备未提供音频时钟，请选择其他输出。");
+            if(!clockReady)throw new Exception(Error??Lang.T("此输出设备未提供音频时钟，请选择其他输出。"));
         }
         listener=new Thread(Listen){IsBackground=true}; listener.Start();
     }
@@ -147,12 +148,13 @@ sealed class Relay : IDisposable {
                             if(DrainMs>0 && frame==150)readers[c]=blocks;
                             if(blocks.Count==0)Monitor.Wait(readers,250);
                             if(stop.WaitOne(0)) break;
-                            if(blocks.Count==0) {Error="音频设备没有继续提供数据，请重新连接。";break;}
+                            if(blocks.Count==0) {Error=Lang.T("音频设备没有继续提供数据，请重新连接。");break;}
                             current=blocks.Dequeue();
                         }
                     }
                     int count=wire.Encode(current,frame++,bytes);
                     net.Write(bytes,0,count);
+                    Interlocked.Add(ref BytesWritten,count);
                     int mediaMs=(frame-1)*10+PrebufferMs;
                     if(Marker!=null && mediaMs%1000==0)Marker(mediaMs/1000,Now);
                     if(FirstWrite<0)FirstWrite=Now;

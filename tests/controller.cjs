@@ -6,8 +6,8 @@ const {resolve}=require('node:path');
 (async()=>{
  const browser=await chromium.launch({executablePath:process.env.CHROME});
  try{
-  for(const [platform,width,height] of [['android',360,740],['ios',390,844],['mac',1100,730]]){
-   const page=await browser.newPage({viewport:{width,height}});
+  for(const locale of ['zh-CN','zh-TW','en','ja','ko','fr','es','de','pt-BR'])for(const [platform,width,height] of [['android',360,740],['ios',390,844],['mac',1100,730]]){
+   const page=await browser.newPage({locale,viewport:{width,height}});
    const errors=[];
    page.on('pageerror',e=>errors.push(e.message));
    await page.addInitScript(platform=>{
@@ -32,7 +32,7 @@ const {resolve}=require('node:path');
    page.setDefaultTimeout(3500);
    await page.goto(pathToFileURL(resolve(__dirname,'../controller/index.html')).href);
    await page.waitForFunction(()=>document.querySelector('#level').textContent==='17'&&!waiting);
-   for(const key of ['cast','sonos','cloud','line']){
+   assert.equal(await page.getAttribute('html','lang'),locale);for(const key of ['cast','sonos','cloud','line']){
     await page.click('#cards [data-mode="'+key+'"]');
     await page.waitForFunction(()=>!waiting);
     assert(await page.locator(key==='cast'?'#cast':'#music').isVisible());
@@ -44,7 +44,7 @@ const {resolve}=require('node:path');
    await page.click('[data-mode=sonos]');await page.waitForFunction(()=>!waiting);
    await page.click('#play');await page.waitForFunction(()=>!waiting);
    assert.deepEqual(await page.evaluate(()=>writes),['Pause']);
-   assert.deepEqual(errors,[]);console.log('PASS',platform,width,'volume, four pages, no write on navigation, explicit pause');
+   assert.deepEqual(errors,[]);console.log('PASS',locale,platform,width,'volume, four pages, no write on navigation, explicit pause');
    await page.close();
   }
  }finally{await browser.close()}

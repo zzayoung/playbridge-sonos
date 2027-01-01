@@ -1,0 +1,21 @@
+# PlayBridge
+
+> Independent MIT-licensed software for sending app audio to Sonos over a trusted LAN and controlling Sonos playback. Bluetooth-like use over Wi-Fi. No Bluetooth pairing. Speaker buffering can delay sound.
+
+## Downloads and evidence
+
+- [Release 1.1.0](https://github.com/zzayoung/playbridge-sonos/releases/tag/v1.1.0) includes Windows x64, Android 10+, a macOS 13+ universal preview, an iOS Simulator build and checksums.
+- [Source and test instructions](https://github.com/zzayoung/playbridge-sonos) describe Windows WASAPI, Android AudioPlaybackCapture, macOS ScreenCaptureKit and iOS ReplayKit limitations.
+- [Playback and compatibility](https://zzayoung.github.io/playbridge-sonos/en/#faq) describes Play:5, FLAC, WAV, and NetEase. Android and Apple device playback is unverified. iPhone installation requires Xcode signing and an App Group.
+
+## Localized guides
+
+- [简体中文](https://zzayoung.github.io/playbridge-sonos/)
+- [繁體中文](https://zzayoung.github.io/playbridge-sonos/zh-tw/)
+- [English](https://zzayoung.github.io/playbridge-sonos/en/)
+- [日本語](https://zzayoung.github.io/playbridge-sonos/ja/)
+- [한국어](https://zzayoung.github.io/playbridge-sonos/ko/)
+- [Deutsch](https://zzayoung.github.io/playbridge-sonos/de/)
+- [Français](https://zzayoung.github.io/playbridge-sonos/fr/)
+- [Español](https://zzayoung.github.io/playbridge-sonos/es/)
+- [Português (BR)](https://zzayoung.github.io/playbridge-sonos/pt-br/)

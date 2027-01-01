@@ -1,0 +1,48 @@
+name: Apple build
+on:
+  push:
+    paths: ["apple/**", "controller/**", ".github/workflows/apple.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: macos-15
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Generate Xcode project
+        run: |
+          brew list xcodegen >/dev/null 2>&1 || brew install xcodegen
+          cd apple
+          xcodegen generate
+      - name: macOS
+        working-directory: apple
+        run: |
+          set -o pipefail
+          xcodebuild -quiet -project PlayBridge.xcodeproj -target PlayBridge -configuration Release ARCHS="arm64 x86_64" ONLY_ACTIVE_ARCH=NO CODE_SIGNING_ALLOWED=NO CONFIGURATION_BUILD_DIR="$PWD/out/mac" build
+          test -s out/mac/PlayBridge.app/Contents/Resources/controller/index.html
+          codesign --force --deep --sign - out/mac/PlayBridge.app
+          codesign --verify --deep --strict out/mac/PlayBridge.app
+          ditto -c -k --keepParent out/mac/PlayBridge.app PlayBridge-macOS.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: macOS
+          path: apple/PlayBridge-macOS.zip
+      - name: iOS device and broadcast extension
+        working-directory: apple
+        run: |
+          xcodebuild -quiet -project PlayBridge.xcodeproj -scheme PlayBridgePhone -destination 'generic/platform=iOS' -configuration Release CODE_SIGNING_ALLOWED=NO CONFIGURATION_BUILD_DIR="$PWD/out/ios" build
+          test -s out/ios/PlayBridgePhone.app/controller/index.html
+          test -s out/ios/PlayBridgePhone.app/PlugIns/Broadcast.appex/Broadcast
+      - name: iOS Simulator
+        working-directory: apple
+        run: |
+          xcodebuild -quiet -project PlayBridge.xcodeproj -scheme PlayBridgePhone -destination 'generic/platform=iOS Simulator' -configuration Release CODE_SIGNING_ALLOWED=NO CONFIGURATION_BUILD_DIR="$PWD/out/sim" build
+          ditto -c -k --keepParent out/sim/PlayBridgePhone.app PlayBridge-iOS-Simulator.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: iOS-Simulator
+          path: apple/PlayBridge-iOS-Simulator.zip

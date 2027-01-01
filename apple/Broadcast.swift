@@ -3,7 +3,7 @@ import ReplayKit
 final class SampleHandler: RPBroadcastSampleHandler {
     private var relay: Relay?
     private var paused = false
-    override func broadcastStarted(withSetupInfo setupInfo:[String:NSCoding]?) {
+    override func broadcastStarted(withSetupInfo setupInfo:[String:NSObject]?) {
         do {
             guard let ip = shared.string(forKey:"ip"),
                   Date().timeIntervalSince1970 - shared.double(forKey:"armed") < 180 else {
@@ -37,4 +37,5 @@ final class SampleHandler: RPBroadcastSampleHandler {
         if !paused && sampleBufferType == .audioApp {relay?.receive(sampleBuffer)}
     }
 }
+
 

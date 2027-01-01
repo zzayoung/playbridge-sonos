@@ -43,7 +43,7 @@ async function poll(){
   if(polling||document.hidden)return;
   polling=true;
   try{
-    updateCast(await native('status'));
+    const s=await native('status');updateCast(s);
     const r=room;if(!r)return;
     if(s.busy)return;
     const t=await r.snapshot();if(room!==r)return;
@@ -258,4 +258,5 @@ run(async()=>{
   await poll();setInterval(poll,2400);
   await find();
 });
+
 

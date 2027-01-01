@@ -166,13 +166,13 @@ final class Relay {
         if uri.isEmpty {return}
         let current = try room.av("GetMediaInfo")["CurrentURI"]
         if current == uri {
-            try? room.av("Stop")
+            _ = try? room.av("Stop")
             if old.isEmpty || old.contains("/playbridge/") {return}
             try room.set(old,meta)
             if old.hasPrefix("x-rincon-queue:"),let n = position["Track"],n != "0" {
                 try room.av("Seek",[("Unit","TRACK_NR"),("Target",n)])
             }
-            if let t = position["RelTime"],t.contains(":") {try? room.av("Seek",[("Unit","REL_TIME"),("Target",t)])}
+            if let t = position["RelTime"],t.contains(":") {_ = try? room.av("Seek",[("Unit","REL_TIME"),("Target",t)])}
         } else if current != old || !failed {return}
         if paused && (resume || failed) {try room.av("Play",[("Speed","1")])}
     }

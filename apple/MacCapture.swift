@@ -8,6 +8,7 @@ final class MacCapture: NSObject, SCStreamOutput, SCStreamDelegate {
     private var busy = false
     func toggle(_ msg:[String:Any]) throws {
         if busy {throw Fault("正在切换音源")}
+        if msg["op"] as? String == "start", relay != nil {throw Fault("已有投送正在进行")}
         busy = true
         if msg["op"] as? String == "stop" {
             Task {await stop()}

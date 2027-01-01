@@ -36,6 +36,7 @@ function updateCast(s){
   $('detail').textContent=s.note||'';
   if(s.error)message(s.error);
   $('state').textContent=casting?(s.rate?s.rate+' Mbps':'投送中'):!room?'未连接':track&&track.playing?'正在播放':'已连接';
+    for(const id of ['group','save','clear','shuffle','repeat','fade','sleep','refresh'])$(id).disabled=!room||casting;
   $('target').textContent=room?room.name+' · '+room.model:'请先选择音箱';
 }
 async function poll(){
@@ -44,6 +45,7 @@ async function poll(){
   try{
     updateCast(await native('status'));
     const r=room;if(!r)return;
+    if(s.busy)return;
     const t=await r.snapshot();if(room!==r)return;
     track=t;
     if(!adjusting){$('volume').value=t.volume;$('level').textContent=t.volume}
@@ -65,7 +67,7 @@ async function poll(){
       recent=[hit||{...t,subtitle:t.artist,meta:'',direct:t.url.startsWith('x-rincon-stream:')},...recent.filter(a=>a.url!==t.url)].slice(0,50);
     }
     for(const b of $('rows').children)b.classList.toggle('current',b.dataset.url===t.url&&Number(b.dataset.n)===t.index);
-  }catch(e){$('state').textContent='连接重试中'}finally{polling=false}
+  }catch(e){if(!casting)$('state').textContent='连接重试中'}finally{polling=false}
 }
 async function find(ip) {
   $('state').textContent='正在搜索…';
@@ -92,6 +94,7 @@ async function navigate(next){
   if(page==='home')return;
   $('title').textContent=document.querySelector('#cards [data-mode="'+page+'"] strong').textContent;
   if(page==='cast')return;
+  if(!room){message('请先选择音箱，或输入音箱 IP');}
   const base=page==='cloud'?['cloud','网易云 · 音箱收藏']:page==='line'?['AI:','线路输入']:['Q:0','播放队列'];
   path=[base];await loadList();
   if(room)await playbackModes();
@@ -231,6 +234,7 @@ $('room').onchange=()=>run(()=>select(rooms[$('room').selectedIndex]));
 $('scan').onclick=()=>run(()=>find());
 $('add').onclick=()=>run(async()=>{const ip=await textInput('音箱的局域网 IPv4 地址');if(ip)await find(ip)});
 $('start').onclick=$('stop').onclick=()=>run(async()=>{
+  if(!casting&&track&&track.playing&&track.url.includes('/playbridge/')&&!await ok('已有其他设备在投送。确认接管音箱？'))return;
   if(casting)await native('stop');
   else await native('start',{ip:room.ip,flac:$('format').value==='flac',resume:$('resume').checked});
   await poll();
@@ -251,7 +255,7 @@ run(async()=>{
     mac:'首次使用请允许屏幕与系统音频录制。仅转发本机音频，不保存画面。'
   }[platform];
   if(platform==='android')$('format').options[0].textContent='FLAC · 16 bit';
-  await poll();setInterval(poll,2200);
+  await poll();setInterval(poll,2400);
   await find();
 });
 

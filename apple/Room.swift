@@ -7,7 +7,11 @@ struct Fault: LocalizedError {
     var errorDescription: String? { message }
 }
 
+#if os(iOS)
 let shared = UserDefaults(suiteName: "group.io.github.zzayoung.playbridge")!
+#else
+let shared = UserDefaults.standard
+#endif
 func isLocal(_ ip: String) -> Bool {
     guard let addr = IPv4Address(ip) else { return false }
     let b = Array(addr.rawValue)

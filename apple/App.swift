@@ -8,6 +8,22 @@ import ReplayKit
 #endif
 
 class Bridge:NSObject,WKScriptMessageHandler,WKNavigationDelegate,NetServiceBrowserDelegate,NetServiceDelegate {
+    var language = "en" {
+        didSet {
+            #if os(macOS)
+            NSApp.mainMenu?.items.first?.submenu?.items.first?.title = tr("退出 PlayBridge")
+            #endif
+        }
+    }
+    lazy var strings:[String:[String]] = {
+        let url = Bundle.main.resourceURL!.appendingPathComponent("controller/strings.js")
+        guard let js = try? String(contentsOf:url,encoding:.utf8),let begin = js.firstIndex(of:"{"),let end = js.lastIndex(of:"}") else {return [:]}
+        return (try? JSONDecoder().decode([String:[String]].self,from:Data(js[begin...end].utf8))) ?? [:]
+    }()
+    func tr(_ key:String)->String {
+        guard let index = ["zh-TW","en","ja","ko","de","fr","es","pt-BR"].firstIndex(of:language), let values = strings[key] else {return key}
+        return values[index]
+    }
     let web:WKWebView
     private let search = NetServiceBrowser()
     private var services = [NetService]()
@@ -67,9 +83,9 @@ class Bridge:NSObject,WKScriptMessageHandler,WKNavigationDelegate,NetServiceBrow
             }
         case "platform":
             #if os(macOS)
-            reply("mac")
+            language = msg["language"] as? String ?? "en";reply("mac")
             #else
-            reply("ios")
+            language = msg["language"] as? String ?? "en";reply("ios")
             #endif
         case "status":
             #if os(macOS)
@@ -89,12 +105,14 @@ class Bridge:NSObject,WKScriptMessageHandler,WKNavigationDelegate,NetServiceBrow
                 for k in ["ip","flac","resume"] {shared.set(msg[k],forKey:k)}
                 shared.set(Date().timeIntervalSince1970,forKey:"armed")
             }
-            let sheet = UIAlertController(title:op == "start" ? "开始广播" : "停止广播",message:"轻点下方系统广播按钮，确认 PlayBridge。\n\n\n\n",preferredStyle:.alert)
+            let sheet = UIAlertController(title:tr(op == "start" ? "开始广播" : "停止广播"),message:tr("轻点下方系统广播按钮，确认 PlayBridge。")+"\n\n\n\n",preferredStyle:.alert)
             let picker = RPSystemBroadcastPickerView(frame:CGRect(x:105,y:76,width:60,height:60))
             picker.preferredExtension = Bundle.main.bundleIdentifier!+".broadcast"
             picker.showsMicrophoneButton = false
+            picker.translatesAutoresizingMaskIntoConstraints = false
             sheet.view.addSubview(picker)
-            sheet.addAction(UIAlertAction(title:"关闭",style:.cancel))
+            NSLayoutConstraint.activate([picker.widthAnchor.constraint(equalToConstant:56),picker.heightAnchor.constraint(equalToConstant:56),picker.centerXAnchor.constraint(equalTo:sheet.view.centerXAnchor),picker.bottomAnchor.constraint(equalTo:sheet.view.bottomAnchor,constant:-54)])
+            sheet.addAction(UIAlertAction(title:tr("关闭"),style:.cancel))
             web.window?.rootViewController?.present(sheet,animated:true)
             reply(true)
             #endif
@@ -120,7 +138,7 @@ class App:NSObject,NSApplicationDelegate {
         window.title = "PlayBridge";window.isReleasedWhenClosed = false
         window.contentView = bridge.web;window.center();window.makeKeyAndOrderFront(nil)
         let menu = NSMenu(),item = NSMenuItem(),appMenu = NSMenu()
-        appMenu.addItem(withTitle:"退出 PlayBridge",action:#selector(NSApplication.terminate(_:)),keyEquivalent:"q")
+        appMenu.addItem(withTitle:bridge.tr("退出 PlayBridge"),action:#selector(NSApplication.terminate(_:)),keyEquivalent:"q")
         item.submenu = appMenu;menu.addItem(item);NSApp.mainMenu = menu
         NSApp.activate(ignoringOtherApps:true)
     }
@@ -151,4 +169,3 @@ class App:UIResponder,UIApplicationDelegate {
     }
 }
 #endif
-

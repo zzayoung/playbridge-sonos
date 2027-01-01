@@ -1,0 +1,2 @@
+"NSLocalNetworkUsageDescription" = "Détecter et contrôler les enceintes Sonos et envoyer le son à celle de votre choix.";
+"NSAudioCaptureUsageDescription" = "Diffuser le son du système sur votre enceinte Sonos.";

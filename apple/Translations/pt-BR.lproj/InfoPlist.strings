@@ -1,0 +1,2 @@
+"NSLocalNetworkUsageDescription" = "Encontre e controle caixas Sonos e envie áudio para a caixa escolhida.";
+"NSAudioCaptureUsageDescription" = "Envie o som do sistema à caixa Sonos escolhida.";

@@ -1,0 +1,2 @@
+"NSLocalNetworkUsageDescription" = "Buscar y controlar altavoces Sonos y enviar audio al altavoz elegido.";
+"NSAudioCaptureUsageDescription" = "Enviar el audio del sistema al Sonos elegido.";

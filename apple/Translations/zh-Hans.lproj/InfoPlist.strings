@@ -1,0 +1,2 @@
+"NSLocalNetworkUsageDescription" = "发现并控制 Sonos 音箱，向选定的音箱传送音频。";
+"NSAudioCaptureUsageDescription" = "将本机声音投送至所选 Sonos 音箱。";

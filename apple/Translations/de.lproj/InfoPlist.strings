@@ -1,0 +1,2 @@
+"NSLocalNetworkUsageDescription" = "Sonos-Lautsprecher finden, steuern und Audio an das ausgewählte Gerät senden.";
+"NSAudioCaptureUsageDescription" = "Systemton an den gewählten Sonos-Lautsprecher senden.";

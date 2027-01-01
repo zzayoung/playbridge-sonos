@@ -15,7 +15,7 @@
 <main>
  <div id="message" role="status" hidden></div>
  <section id="home">
-  <h1>选择播放方式</h1>
+  <div class="choose"><h1>选择播放方式</h1><select id="language" aria-label="Language"></select></div>
   <div id="cards">
    <button data-mode="cast"><img src="cast.svg" alt=""><strong id="castName">本机投送</strong><small>用 Wi-Fi 播放本机声音</small></button>
    <button data-mode="sonos"><img src="sonos.svg" alt=""><strong>Sonos 播放</strong><small>队列、歌单与收藏</small></button>
@@ -52,5 +52,5 @@
  </section>
 </main>
 <div id="mask" hidden><section role="dialog" aria-modal="true" aria-labelledby="question" class="box"><h2 id="question"></h2><input id="answer" hidden maxlength="100"><div id="options"></div><button id="cancel">取消</button></section></div>
-<script src="sonos.js"></script><script src="ui.js"></script>
+<script src="strings.js"></script><script src="locale.js"></script><script src="sonos.js"></script><script src="ui.js"></script>
 </html>

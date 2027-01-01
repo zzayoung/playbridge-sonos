@@ -1,0 +1,2 @@
+"NSLocalNetworkUsageDescription" = "Find and control Sonos speakers and send audio to the speaker you select.";
+"NSAudioCaptureUsageDescription" = "Send system audio to your selected Sonos speaker.";

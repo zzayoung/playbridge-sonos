@@ -18,6 +18,7 @@ targets:
       PRODUCT_BUNDLE_IDENTIFIER: io.github.zzayoung.playbridge.mac
     sources:
       - App.swift
+      - path: Translations
       - MacCapture.swift
       - Room.swift
       - Relay.swift
@@ -41,6 +42,7 @@ targets:
       PRODUCT_BUNDLE_IDENTIFIER: io.github.zzayoung.playbridge
     sources:
       - App.swift
+      - path: Translations
       - Room.swift
       - path: ../controller
         type: folder
@@ -86,4 +88,3 @@ targets:
           NSExtensionPointIdentifier: com.apple.broadcast-services-upload
           NSExtensionPrincipalClass: $(PRODUCT_MODULE_NAME).SampleHandler
           RPBroadcastProcessMode: RPBroadcastProcessModeSampleBuffer
-

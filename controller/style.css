@@ -7,3 +7,8 @@ input[type=range]::-webkit-slider-runnable-track{height:5px;border-radius:5px;ba
 input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;height:18px;width:18px;background:#08715c;border:2px solid white;border-radius:50%;margin-top:-6.5px}
 @supports not (inset:0){header strong svg{margin-right:8px}nav h2{margin-left:16px}.row input[type=range]{margin:0 8px}.bar button{margin-left:4px}}
 #player .row button:disabled{opacity:.5}
+
+.choose{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:32px 0 18px}.choose h1{margin:0;font-size:clamp(20px,3.7vw,26px)}#language{font-size:13px;max-width:140px;margin-left:auto;flex-shrink:0}
+#cards button{overflow-wrap:anywhere;display:flex;flex-direction:column}#cards strong{width:calc(100% - 8px)}.bar span{min-width:0}#room{flex:auto;min-width:70px;width:140px}
+#player .row button{white-space:normal;line-height:1.2;overflow-wrap:anywhere}#tabs{flex-wrap:wrap}#tabs button{padding:7px 4px;min-width:fit-content}#cast select{max-width:100%;margin:6px 0 0 10px}
+@media(max-width:850px){.choose{margin:12px 0 15px}.choose h1{line-height:1.2}#language{max-width:116px;padding-left:8px;font-size:12px}#cards small{line-height:1.35}#cards strong{line-height:1.22}#cards strong:after{display:none}#player button,#tabs button{font-size:12px}.panel button{padding:6px;font-size:13px}.bar button{max-width:110px;line-height:1.2}.panel .row button{flex-shrink:0}.row label{white-space:nowrap}.panel .row select{font-size:13px}}

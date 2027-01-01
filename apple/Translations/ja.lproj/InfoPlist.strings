@@ -1,0 +1,2 @@
+"NSLocalNetworkUsageDescription" = "Sonos スピーカーを検出し、選択したスピーカーで音声を再生します。";
+"NSAudioCaptureUsageDescription" = "システムの音声を選択した Sonos に送信します。";

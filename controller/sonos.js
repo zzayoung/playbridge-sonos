@@ -5,7 +5,7 @@ function native(op, args = {}) {
   const id = ++serial;
   return new Promise((resolve,reject) => {
     requests.set(id,{resolve,reject});
-    const msg = JSON.stringify({id,op,...args});
+    const msg = JSON.stringify({id,op,language,...args});
     if (window.Android) Android.send(msg);
     else window.webkit.messageHandlers.bridge.postMessage(msg);
   });
@@ -13,7 +13,7 @@ function native(op, args = {}) {
 window.complete = (id,value,error) => {
   const cb=requests.get(id);
   requests.delete(id);
-  if(error) cb.reject(new Error(error)); else cb.resolve(value);
+  if(error) cb.reject(new Error(T(error))); else cb.resolve(value);
 };
 const xml = s => new DOMParser().parseFromString(s,'application/xml');
 const all = (node,tag) => Array.from(node.getElementsByTagNameNS('*',tag));
@@ -26,7 +26,7 @@ const AV='AVTransport', CD='ContentDirectory', RC='RenderingControl';
 class Speaker {
   static async connect(ip) {
     const doc=xml(await native('request',{ip}));
-    if(!value(doc,'deviceType').endsWith(':ZonePlayer:1'))throw Error('这个 IP 没有返回 Sonos 音箱信息');
+    if(!value(doc,'deviceType').endsWith(':ZonePlayer:1'))throw Error(T('这个 IP 没有返回 Sonos 音箱信息'));
     const room=new Speaker();
     room.ip=ip;room.uuid=value(doc,'UDN').replace('uuid:','');
     room.name=value(doc,'roomName')||ip;
@@ -37,13 +37,13 @@ class Speaker {
     const fields=service===AV||service===RC?{InstanceID:0,...args}:args;
     const body=Object.keys(fields).map(k=>'<'+k+'>'+escapeXml(fields[k])+'</'+k+'>').join('');
     const doc=xml(await native('request',{ip:this.ip,service,action,body}));
-    if(value(doc,'errorCode')||all(doc,'parsererror').length)throw Error('Sonos '+action+' 失败 '+value(doc,'errorCode'));
+    if(value(doc,'errorCode')||all(doc,'parsererror').length)throw Error('Sonos '+action+T(' 失败 ')+value(doc,'errorCode'));
     return doc;
   }
   async snapshot() {
     const [p,s,v,m,cap]=await Promise.all([this.call('GetPositionInfo'),this.call('GetTransportInfo'),this.call('GetVolume',{Channel:'Master'},RC),this.call('GetMute',{Channel:'Master'},RC),this.call('GetCurrentTransportActions')]);
     const info=xml(value(p,'TrackMetaData')),url=value(p,'TrackURI');
-    return {title:value(info,'title')||(url.includes('/playbridge/')?'本机投送':url.startsWith('x-rincon-stream:')?'线路输入':'Sonos'),artist:value(info,'creator'),url,
+    return {title:value(info,'title')||(url.includes('/playbridge/')?T('本机投送'):url.startsWith('x-rincon-stream:')?T('线路输入'):'Sonos'),artist:value(info,'creator'),url,
       index:+value(p,'Track'),playing:value(s,'CurrentTransportState')==='PLAYING',
       volume:+value(v,'CurrentVolume'),muted:/^(1|true)$/.test(value(m,'CurrentMute')),
       time:seconds(value(p,'RelTime')),duration:seconds(value(p,'TrackDuration')),actions:value(cap,'Actions')};
@@ -73,7 +73,7 @@ class Speaker {
   set(url,meta=''){return this.call('SetAVTransportURI',{CurrentURI:url,CurrentURIMetaData:meta})}
   async enqueue(row,next=false){
     const d=await this.call('AddURIToQueue',{EnqueuedURI:row.url,EnqueuedURIMetaData:row.meta,DesiredFirstTrackNumberEnqueued:0,EnqueueAsNext:next?1:0});
-    if(!+value(d,'NumTracksAdded'))throw Error('音箱未能添加歌曲');
+    if(!+value(d,'NumTracksAdded'))throw Error(T('音箱未能添加歌曲'));
     return +value(d,'FirstTrackNumberEnqueued');
   }
   async play(row) {
@@ -102,4 +102,3 @@ class Speaker {
     return this.call('CreateObject',{ContainerID:'FV:2',Elements:didl(item)},CD);
   }
 }
-
